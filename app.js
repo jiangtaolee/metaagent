@@ -24,7 +24,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Tri-Theme Switcher (optical | cyber | guofeng)
+     Tri-Theme Switcher (optical | hacker | dopamine)
      ------------------------------------------------------------------------ */
   const THEME_COPY = {
     optical: {
@@ -32,15 +32,15 @@
       eyebrow: "OPEN MULTI-AGENT ORCHESTRATOR · ANY MODEL · WINDOWS NATIVE",
       tagline: "万模兼容，一屏统御。原生直连，本地闭环。"
     },
-    cyber: {
-      name: "赛博脉冲 Cyber",
-      eyebrow: "OPEN AGENT MATRIX // ANY CLI · ANY LLM // LOOPBACK 127.0.0.1",
-      tagline: "不限模型阵营，沙箱锁死边界。全息调度市面上所有智能体。"
+    hacker: {
+      name: "黑客代码 Hacker",
+      eyebrow: "root@meta-agent:~$ ./orchestrate --any-model --local",
+      tagline: "一行命令，调动所有模型。"
     },
-    guofeng: {
-      name: "玄墨丹青 Guofeng",
-      eyebrow: "玄墨御器 · 万模归宗 · 本地闭环调度台",
-      tagline: "一屏御万灵，墨卷留真迹。规矩在先，方能收放自如。"
+    dopamine: {
+      name: "多巴胺 Dopamine",
+      eyebrow: "今天的活，交给它们一起干",
+      tagline: "把活儿分出去，把快乐留下来。"
     }
   };
 
@@ -74,7 +74,24 @@
   }
 
   themeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyTheme(btn.dataset.themeTarget));
+    btn.addEventListener("click", (e) => {
+      const theme = btn.dataset.themeTarget;
+      if (theme === currentTheme) return;
+      if (!document.startViewTransition || prefersReducedMotion.matches) {
+        applyTheme(theme);
+        return;
+      }
+      const box = btn.getBoundingClientRect();
+      const x = e.clientX || box.left + box.width / 2;
+      const y = e.clientY || box.top + box.height / 2;
+      const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      document.startViewTransition(() => applyTheme(theme)).ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+          { duration: 720, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {});
+    });
   });
 
   /* ------------------------------------------------------------------------
@@ -85,9 +102,20 @@
   let width = 0;
   let height = 0;
   let particles = [];
-  let clouds = [];
   let lastFrame = 0;
   const FRAME_INTERVAL = 1000 / 30; // Strictly capped at 30 fps
+  const CODE_STEP = 17;
+  const CODE_LINES = [
+    "agent=pool.next_available(job)",
+    "assert reviewer!=producer",
+    "merged=splice_hunks(text,hunks)",
+    "backup.snapshot(workspace)",
+    "if redline(step):ask_user(step)",
+    "python -m unittest discover",
+    "job.resume(trace=last_trace)",
+    "sha256(original)==sha256(base)"
+  ];
+  const CANDY = ["#ff3d9a", "#ffc400", "#12b5ff", "#12c998", "#7a3cff", "#ff7a1a"];
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -101,7 +129,6 @@
 
   function initParticles() {
     particles = [];
-    clouds = [];
     const count = Math.min(72, Math.max(36, Math.floor((width * height) / 24000)));
 
     if (currentTheme === "optical") {
@@ -118,46 +145,77 @@
           hue: i % 5 === 0 ? "245, 215, 161" : "154, 198, 255"
         });
       }
-    } else if (currentTheme === "cyber") {
-      for (let i = 0; i < count; i++) {
-        const cyan = i % 3 !== 0;
+    } else if (currentTheme === "hacker") {
+      // Code rain: each column types its way through one real line of the project
+      for (let x = 14; x < width; x += 34) {
         particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: 0,
-          vy: 1.4 + Math.random() * 2.4,
-          len: 20 + Math.random() * 44,
-          r: 1.2,
-          alpha: 0.2 + Math.random() * 0.45,
-          hue: cyan ? "0, 240, 255" : "255, 42, 133"
+          x,
+          y: Math.random() * height * 1.6 - height * 0.4,
+          vy: 1.6 + Math.random() * 3.2,
+          text: CODE_LINES[Math.floor(Math.random() * CODE_LINES.length)],
+          alpha: 0.14 + Math.random() * 0.26
         });
       }
     } else {
-      // Guofeng: drifting Xuan-ink mist + rising gilded fireflies
-      for (let i = 0; i < 6; i++) {
-        clouds.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: 160 + Math.random() * 200,
-          vx: 0.12 + Math.random() * 0.18,
-          vy: (Math.random() - 0.5) * 0.08,
-          alpha: 0.045 + Math.random() * 0.04,
-          tone: i % 2 === 0 ? "222, 182, 107" : "216, 74, 60"
-        });
-      }
-      for (let i = 0; i < Math.floor(count * 0.85); i++) {
+      // Dopamine: candy shapes, kept to the margins so text stays readable
+      const shapes = Math.min(26, Math.max(10, Math.floor(width / 60)));
+      const margin = Math.max(40, (width - 1160) / 2);
+      for (let i = 0; i < shapes; i++) {
+        const offset = Math.random() * margin;
         particles.push({
-          x: Math.random() * width,
+          x: i % 2 ? width - offset : offset,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: -0.25 - Math.random() * 0.55,
-          r: 1 + Math.random() * 1.9,
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.25 + Math.random() * 0.55,
-          hue: i % 6 === 0 ? "226, 98, 82" : "232, 194, 120"
+          vy: -0.25 - Math.random() * 0.5,
+          r: 9 + Math.random() * (width > 900 ? 20 : 7),
+          turn: Math.random() * Math.PI * 2,
+          turnBy: (Math.random() - 0.5) * 0.03,
+          kind: i % 5,
+          color: CANDY[i % CANDY.length]
         });
       }
     }
+  }
+
+  function drawCodeColumn(p) {
+    if (p.y - p.text.length * CODE_STEP > height) {
+      p.y = -Math.random() * height * 0.5;
+      p.text = CODE_LINES[Math.floor(Math.random() * CODE_LINES.length)];
+    }
+    const head = Math.floor(p.y / CODE_STEP);
+    for (let k = 0; k < p.text.length; k++) {
+      const y = (head - k) * CODE_STEP;
+      if (y < 0 || y > height + CODE_STEP) continue;
+      ctx.globalAlpha = k === 0 ? Math.min(1, p.alpha * 2.6) : p.alpha * (1 - k / p.text.length);
+      ctx.fillStyle = k === 0 ? "#d9ffe5" : "#4aff88";
+      ctx.fillText(p.text[(head - k + p.text.length * 99) % p.text.length], p.x, y);
+    }
+  }
+
+  function drawCandy(p, x, y) {
+    p.turn += p.turnBy;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(p.turn);
+    ctx.fillStyle = ctx.strokeStyle = p.color;
+    ctx.lineWidth = p.r * 0.42;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    if (p.kind < 2) {
+      ctx.arc(0, 0, p.r * 0.78, 0, Math.PI * 2);
+    } else if (p.kind === 2) {
+      ctx.roundRect(-p.r, -p.r * 0.42, p.r * 2, p.r * 0.84, p.r * 0.42);
+    } else if (p.kind === 3) {
+      ctx.moveTo(-p.r, 0);
+      ctx.bezierCurveTo(-p.r * 0.5, -p.r * 1.3, p.r * 0.5, p.r * 1.3, p.r, 0);
+    } else {
+      ctx.moveTo(-p.r * 0.75, 0);
+      ctx.lineTo(p.r * 0.75, 0);
+      ctx.moveTo(0, -p.r * 0.75);
+      ctx.lineTo(0, p.r * 0.75);
+    }
+    if (p.kind === 0 || p.kind === 2) ctx.fill();
+    else ctx.stroke();
+    ctx.restore();
   }
 
   function drawFrame(now) {
@@ -173,21 +231,23 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    if (currentTheme === "guofeng") {
-      for (const c of clouds) {
-        c.x += c.vx;
-        c.y += c.vy;
-        if (c.x - c.r > width) c.x = -c.r;
-        const cx = c.x + parallaxX * 14;
-        const cy = c.y + parallaxY * 14;
-        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, c.r);
-        grad.addColorStop(0, `rgba(${c.tone}, ${c.alpha})`);
-        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, c.r, 0, Math.PI * 2);
-        ctx.fill();
+    if (currentTheme === "hacker") {
+      ctx.font = '13px "Cascadia Mono", Consolas, monospace';
+      for (const p of particles) {
+        p.y += p.vy;
+        drawCodeColumn(p);
       }
+      ctx.globalAlpha = 1;
+      return;
+    }
+
+    if (currentTheme === "dopamine") {
+      for (const p of particles) {
+        p.y += p.vy;
+        if (p.y < -50) p.y = height + 40;
+        drawCandy(p, p.x + parallaxX * p.r * 1.6, p.y + parallaxY * p.r * 1.6);
+      }
+      return;
     }
 
     for (const p of particles) {
@@ -202,37 +262,18 @@
       const px = p.x + parallaxX * (p.r * 6);
       const py = p.y + parallaxY * (p.r * 6);
 
-      if (currentTheme === "optical") {
-        if (p.len > 0) {
-          const grad = ctx.createLinearGradient(px, py, px - p.vx * p.len, py - p.vy * p.len);
-          grad.addColorStop(0, `rgba(${p.hue}, ${p.alpha})`);
-          grad.addColorStop(1, `rgba(${p.hue}, 0)`);
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = p.r;
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          ctx.lineTo(px - p.vx * p.len, py - p.vy * p.len);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
-          ctx.beginPath();
-          ctx.arc(px, py, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else if (currentTheme === "cyber") {
-        const grad = ctx.createLinearGradient(px, py, px, py - p.len);
+      if (p.len > 0) {
+        const grad = ctx.createLinearGradient(px, py, px - p.vx * p.len, py - p.vy * p.len);
         grad.addColorStop(0, `rgba(${p.hue}, ${p.alpha})`);
         grad.addColorStop(1, `rgba(${p.hue}, 0)`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = p.r;
         ctx.beginPath();
         ctx.moveTo(px, py);
-        ctx.lineTo(px, py - p.len);
+        ctx.lineTo(px - p.vx * p.len, py - p.vy * p.len);
         ctx.stroke();
       } else {
-        p.phase += 0.04;
-        const flicker = 0.55 + 0.45 * Math.sin(p.phase);
-        ctx.fillStyle = `rgba(${p.hue}, ${p.alpha * flicker})`;
+        ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -501,197 +542,584 @@
   renderWorkbenchTask("workflow");
 
   /* ------------------------------------------------------------------------
-     Section 2: Multi-Agent Optical Hub & Open Model Ecosystem
+     Section 2: Model Galaxy
+     Tiers mirror the app: "cli" = native CLI adapters, "preset" = entries in
+     agent_config.PROVIDER_PRESETS, "compat" = custom OpenAI-compatible endpoint.
+     Array order is distance from the core (index 0 is the innermost star).
      ------------------------------------------------------------------------ */
-  const AGENTS_INFO = {
-    codex: {
-      label: "Codex",
-      cmd: "codex",
-      desc: "内置旗舰 · 默认总管规划、跨模型派单与内置图像生成；按会话编号续接，CLI 沙箱约束写入范围",
-      method: "官方 CLI 原生直连",
-      role: "默认总管 · 顺位 #1"
-    },
-    claude: {
-      label: "Claude",
-      cmd: "claude",
-      desc: "内置旗舰 · 保留常驻会话进程（空闲 10 分钟自动关闭），胜任深度代码实现、复杂排障与独立审核",
-      method: "常驻进程复用会话",
-      role: "工程主力 · 顺位 #2"
-    },
-    antigravity: {
-      label: "Antigravity",
-      cmd: "tools/agy.exe",
-      desc: "内置旗舰 · 便携官方 CLI 常驻会话，支持看图视觉审核、多模态产物验收与创意协同",
-      method: "常驻进程复用会话",
-      role: "视觉复审 · 顺位 #3"
-    },
-    deepseek: {
-      label: "DeepSeek",
-      cmd: "dsh",
-      desc: "内置旗舰 · 按会话编号续接并带原生 CLI 沙箱约束，提供高性价比推理、只读核对与自动接棒",
-      method: "会话编号续接",
-      role: "沙箱推理 · 顺位 #4"
-    },
-    open: {
-      label: "万模接入",
-      cmd: "adapter / cli / mcp",
-      desc: "开放适配器架构 · 不止四大内置旗舰，市面上所有主流闭源、开源与本地大模型均可通过统一 CLI、OpenAI 兼容接口或 MCP 协议融入同一调度池",
-      method: "开放 CLI / API / MCP 协议",
-      role: "自由编排 · 跨厂商互审与兜底"
-    }
+  const TIERS = {
+    cli: { method: "官方 CLI 原生直连", role: "可任总管、执行与审核" },
+    preset: { method: "内置接口预设", role: "填入密钥即可加入调度" },
+    compat: { method: "自定义 OpenAI 兼容接口", role: "填写接口地址与模型名后加入" }
   };
 
-  const ECO_MODELS = {
-    gemini: {
-      cmd: "gemini (Google CLI / API)",
-      desc: "融入 Google Gemini 系列长上下文与多模态理解能力，承担海量代码库阅读、架构分析与视觉验收",
-      method: "CLI 适配器 / 官方接口",
-      role: "长上下文分析 · 独立评审"
-    },
-    kimi: {
-      cmd: "kimi (Moonshot CLI / API)",
-      desc: "融入 Kimi 深度长文与中文代码推理能力，擅长长文档拆解、规范核对与中文工程文档生成",
-      method: "CLI 适配器 / 兼容接口",
-      role: "中文长文 · 跨模协同"
-    },
-    qwen: {
-      cmd: "qwen-code (通义千问 / Qwen3)",
-      desc: "融入通义千问 Qwen 代码与通用模型家族，支持云端高速调用与本地开源权重双路径接入",
-      method: "CLI / OpenAI 兼容协议",
-      role: "开源旗舰 · 并行生产"
-    },
-    glm: {
-      cmd: "glm (智谱 GLM 系列)",
-      desc: "融入智谱 GLM 推理与工具调用能力，可作为工作流指定执行节点或独立质检节点参与返工闭环",
-      method: "兼容接口 / MCP 桥接",
-      role: "中文工程 · 节点编排"
-    },
-    grok: {
-      cmd: "grok (xAI CLI / API)",
-      desc: "融入 Grok 极速推理与实时检索视角，在多模型交叉审核中打破单一模型同质化盲区",
-      method: "兼容接口 / 自定义适配器",
-      role: "异构复审 · 极速响应"
-    },
-    minimax: {
-      cmd: "minimax / doubao (国产多模态生态)",
-      desc: "融入 MiniMax、豆包等主流国产模型，适配高并发批量生成、视频脚本与多媒体工作流环节",
-      method: "开放协议 / 模板节点配置",
-      role: "批量生成 · 媒体工作流"
-    },
-    ollama: {
-      cmd: "ollama / vllm (127.0.0.1 本地权重)",
-      desc: "对接本机 Ollama、LM Studio 或 vLLM 私有部署模型，在完全断网与零外部流量环境下完成敏感代码处理",
-      method: "本机回环直连 · 零出网",
-      role: "私有离线 · 最高隐私"
-    },
-    custom: {
-      cmd: "custom-cli --path / mcp-server",
-      desc: "遵循开放适配器规范：任何新发布的 Agent CLI、OpenCode / Aider 或企业私有推理网关皆可按需扩展，共享同一套沙箱、备份与红线护栏",
-      method: "统一插件与适配器协议",
-      role: "面向未来 · 永不锁死厂商"
-    }
-  };
+  const MODELS = [
+    { id: "codex", name: "Codex", tier: "cli", color: "#7a74f2", cmd: "codex", role: "默认总管 · 接棒顺位 1", desc: "默认总管规划、跨模型派单与内置图像生成；按会话编号续接，由 CLI 沙箱约束写入范围。" },
+    { id: "claude", name: "Claude", tier: "cli", color: "#d97757", cmd: "claude", role: "工程主力 · 接棒顺位 2", desc: "保留常驻会话进程，胜任深度代码实现、复杂排障与独立审核。" },
+    { id: "antigravity", name: "Antigravity", tier: "cli", color: "#3fbf7a", cmd: "agy", role: "视觉复审 · 接棒顺位 3", desc: "便携官方 CLI 常驻会话，支持看图审核、多模态产物验收与创意协同。" },
+    { id: "deepseek", name: "DeepSeek", tier: "cli", color: "#4d6bfe", cmd: "dsh", role: "沙箱推理 · 接棒顺位 4", desc: "按会话编号续接并带原生 CLI 沙箱约束，提供高性价比推理与只读核对。" },
+    { id: "gemini", name: "Gemini", tier: "preset", color: "#5b9bff", cmd: "gemini", desc: "Google 的多模态模型家族，适合长上下文代码库阅读、架构分析与视觉理解。" },
+    { id: "qwen", name: "通义千问", tier: "preset", color: "#6b7bff", cmd: "dashscope", desc: "阿里的通用与代码模型家族，云端接口与本地开源权重两条路都能走。" },
+    { id: "kimi", name: "Kimi", tier: "preset", color: "#4ea3ff", cmd: "moonshot", desc: "月之暗面的长文与代码模型，适合长文档拆解、规范核对与中文工程文档。" },
+    { id: "grok", name: "Grok", tier: "preset", color: "#c9d4e8", cmd: "xai", desc: "xAI 的推理模型，在交叉审核里提供不同来源的判断，减少同质化盲区。" },
+    { id: "glm", name: "智谱 GLM", tier: "preset", color: "#5f7dff", cmd: "zhipu", desc: "智谱的推理与工具调用模型，可作为工作流的执行节点或独立质检节点。" },
+    { id: "mistral", name: "Mistral", tier: "preset", color: "#ff8a1f", cmd: "mistral", desc: "来自欧洲的模型家族，其中 Codestral 专注代码任务。" },
+    { id: "doubao", name: "豆包", tier: "preset", color: "#7fa8ff", cmd: "ark", desc: "字节跳动的模型，经火山方舟接口接入。" },
+    { id: "minimax", name: "MiniMax", tier: "preset", color: "#ff5c6c", cmd: "minimax", desc: "长上下文文本与推理模型，适合批量生成与脚本类环节。" },
+    { id: "ollama", name: "Ollama", tier: "preset", color: "#e6ebf5", cmd: "127.0.0.1:11434", role: "本机运行 · 免密钥", desc: "直连本机运行的开源权重，模型推理不出网，适合处理敏感代码。" },
+    { id: "llama", name: "Llama", tier: "compat", color: "#2f95ff", cmd: "llama", role: "经 Ollama 或 Groq 接入", desc: "Meta 的开源权重模型，可以用 Ollama 跑在本机，也可以走 Groq 云端。" },
+    { id: "hunyuan", name: "腾讯混元", tier: "compat", color: "#38b6ff", cmd: "custom", desc: "腾讯的通用大模型，可通过兼容接口加入同一调度池。" },
+    { id: "openrouter", name: "OpenRouter", tier: "preset", color: "#a8b4ff", cmd: "openrouter", role: "聚合网关", desc: "一个密钥调用多家模型，适合快速试用不同厂商。" },
+    { id: "wenxin", name: "文心一言", tier: "compat", color: "#4a9dff", cmd: "custom", desc: "百度的文心大模型，可通过兼容接口加入同一调度池。" },
+    { id: "gemma", name: "Gemma", tier: "compat", color: "#6fa8ff", cmd: "gemma", role: "经 Ollama 本机运行", desc: "Google 的轻量开源权重，适合在个人电脑上离线运行。" },
+    { id: "lmstudio", name: "LM Studio", tier: "preset", color: "#b6a4ff", cmd: "127.0.0.1:1234", role: "本机运行 · 免密钥", desc: "图形化的本地模型运行环境，加载模型后即可被工作台调用。" },
+    { id: "stepfun", name: "阶跃星辰", tier: "compat", color: "#2aa9ff", cmd: "custom", desc: "阶跃星辰的 Step 系列模型，可通过兼容接口加入同一调度池。" },
+    { id: "siliconflow", name: "硅基流动", tier: "preset", color: "#9a6bff", cmd: "siliconflow", role: "聚合网关", desc: "国内的开源模型云平台，一处接入 DeepSeek、Qwen 等多种权重。" },
+    { id: "nemotron", name: "Nemotron", tier: "compat", color: "#8ed13a", cmd: "custom", desc: "NVIDIA 的开源模型家族，可通过兼容接口加入同一调度池。" },
+    { id: "spark", name: "讯飞星火", tier: "compat", color: "#45c4ff", cmd: "custom", desc: "科大讯飞的星火大模型，可通过兼容接口加入同一调度池。" },
+    { id: "groq", name: "Groq", tier: "preset", color: "#ff7a5c", cmd: "groq", role: "高速推理云", desc: "以低延迟见长的推理平台，适合需要快速往返的步骤。" },
+    { id: "mimo", name: "小米 MiMo", tier: "compat", color: "#ff9a4d", cmd: "custom", desc: "小米的 MiMo 系列模型，可通过兼容接口加入同一调度池。" },
+    { id: "vllm", name: "vLLM", tier: "compat", color: "#fdb515", cmd: "custom", role: "自建推理服务", desc: "在自己的服务器上部署开源权重，适合团队私有环境。" },
+    { id: "internlm", name: "书生", tier: "compat", color: "#a9a9c8", cmd: "custom", desc: "上海人工智能实验室的书生系列模型，可通过兼容接口加入同一调度池。" },
+    { id: "longcat", name: "LongCat", tier: "compat", color: "#4ee878", cmd: "custom", desc: "美团的 LongCat 系列模型，可通过兼容接口加入同一调度池。" },
+    { id: "huggingface", name: "Hugging Face", tier: "compat", color: "#ffd21e", cmd: "custom", role: "开源模型社区", desc: "海量开源权重的来源，可部署到本机或推理服务后接入。" },
+    { id: "custom", name: "下一颗星", tier: "compat", color: "#f5d7a1", cmd: "custom", role: "留给任何新模型", desc: "只要提供 OpenAI 兼容接口，新发布的模型或企业私有网关都能加入，共用同一套备份与红线护栏。" }
+  ];
 
-  const FAILOVER_ORDER = ["codex", "claude", "antigravity", "deepseek", "open"];
-  let activeAgentIdx = 0;
-
-  const agentNodeEls = document.querySelectorAll(".agent-node");
-  const beamPathEls = document.querySelectorAll(".beam-path");
-  const beamPulseEls = document.querySelectorAll(".beam-pulse");
-  const ecoPillEls = document.querySelectorAll(".eco-pill");
+  // Marks too dark for a dark orb get a white-hot one instead of being recoloured
+  const DARK_MARKS = new Set(["qwen", "glm", "siliconflow", "wenxin", "doubao"]);
+  const FAILOVER_ORDER = ["codex", "claude", "antigravity", "deepseek"];
+  const galaxyEl = document.getElementById("galaxy");
+  const galaxyCanvas = document.getElementById("galaxy-canvas");
+  const gctx = galaxyCanvas.getContext("2d");
+  const starsEl = document.getElementById("galaxy-stars");
+  const reactorCore = document.getElementById("reactor-core");
+  const failoverTrigger = document.getElementById("failover-trigger");
+  const failoverChainBadge = document.getElementById("failover-chain-badge");
+  const readoutName = document.getElementById("readout-name");
+  const readoutLogo = document.getElementById("readout-logo");
   const readoutCmd = document.getElementById("readout-cmd");
   const readoutDesc = document.getElementById("readout-desc");
   const readoutMeta = document.getElementById("readout-meta");
-  const failoverTrigger = document.getElementById("failover-trigger");
-  const failoverChainBadge = document.getElementById("failover-chain-badge");
-  const reactorCore = document.getElementById("reactor-core");
+  const legendBtns = document.querySelectorAll(".legend-btn");
 
-  function renderReadout(cmd, desc, method, role) {
-    if (readoutCmd) readoutCmd.textContent = cmd;
-    if (readoutDesc) readoutDesc.textContent = desc;
-    if (readoutMeta) {
-      readoutMeta.innerHTML = `
-        <span>接入方式：<strong>${escapeHtml(method)}</strong></span>
-        <span>调度定位：<strong>${escapeHtml(role)}</strong></span>
-        <span>审核铁律：<strong>生产者绝不自审</strong></span>
-      `;
+  // Golden-angle spacing keeps stars evenly apart at every rotation angle
+  const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+  const CORE_GAP = 3;
+  const stars = MODELS.map((m, i) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = m.tier === "cli" ? "star star-flagship" : "star";
+    el.classList.toggle("star-bright", DARK_MARKS.has(m.id));
+    el.style.setProperty("--star-c", m.color);
+    el.style.setProperty("--twinkle", `${-(i * 1.37) % 4.6}s`);
+    el.innerHTML = `<span class="star-orb"><img src="assets/logos/${m.id}.svg" alt="" draggable="false" /></span><span class="star-name">${escapeHtml(m.name)}</span>`;
+    starsEl.appendChild(el);
+    return {
+      ...m,
+      el,
+      r: Math.sqrt((i + CORE_GAP) / (MODELS.length - 1 + CORE_GAP)),
+      a: i * GOLDEN_ANGLE,
+      x: 0,
+      y: 0
+    };
+  });
+  const starById = Object.fromEntries(stars.map((s) => [s.id, s]));
+
+  // Two spiral arms of dust that turn with the stars
+  const dust = Array.from({ length: 900 }, (_, i) => {
+    const r = 0.12 + Math.pow(Math.random(), 0.75) * 1.2;
+    const scatter = (Math.random() + Math.random() - 1) * 0.75;
+    return {
+      r,
+      a: (i % 2) * Math.PI + r * 4.2 + scatter,
+      size: 0.6 + Math.random() * 1.5,
+      alpha: (0.3 + Math.random() * 0.7) * (1.35 - r),
+      tone: i % 4
+    };
+  });
+
+  let gw = 0;
+  let gh = 0;
+  let rx = 0;
+  let ry = 0;
+  let spin = 0.35;
+  let spinSpeed = 0;
+  let intro = prefersReducedMotion.matches ? 1 : 0;
+  let dive = 0;
+  let galaxyVisible = false;
+  let galaxyLast = 0;
+  let hoveringStar = false;
+  let drag = null;
+  let dragMoved = false;
+  let activeStar = starById.codex;
+  let activeTier = null;
+  let relay = null;
+  let pulses = [];
+  let nextPulseAt = 0;
+  let tones = [];
+  let cometTone = "#ffffff";
+
+  function readGalaxyTones() {
+    const css = getComputedStyle(root);
+    const tone = (name) => css.getPropertyValue(name).trim();
+    tones = [tone("--accent"), tone("--accent-2"), tone("--dust-3"), tone("--dust-4")];
+    cometTone = tone("--comet");
+  }
+
+  function project(r, a) {
+    const angle = a + spin - (1 - intro) * 2.4 + dive * 0.7;
+    const depth = (Math.sin(angle) * r + 1) / 2;
+    const reach = r * intro * (1 + dive * 1.5);
+    return {
+      x: gw / 2 + Math.cos(angle) * reach * rx * (0.9 + 0.16 * depth),
+      y: gh / 2 + Math.sin(angle) * reach * ry,
+      depth
+    };
+  }
+
+  // Curve from one point to another, bowed upward so beams read as light arcs
+  function arcPoint(from, to, t, bow) {
+    const mx = (from.x + to.x) / 2;
+    const my = (from.y + to.y) / 2 - bow;
+    const u = 1 - t;
+    return {
+      x: u * u * from.x + 2 * u * t * mx + t * t * to.x,
+      y: u * u * from.y + 2 * u * t * my + t * t * to.y
+    };
+  }
+
+  function drawArc(from, to, bow, color, alpha, lineWidth) {
+    gctx.globalAlpha = alpha;
+    gctx.strokeStyle = color;
+    gctx.lineWidth = lineWidth;
+    gctx.beginPath();
+    gctx.moveTo(from.x, from.y);
+    gctx.quadraticCurveTo((from.x + to.x) / 2, (from.y + to.y) / 2 - bow, to.x, to.y);
+    gctx.stroke();
+  }
+
+  function drawComet(from, to, bow, color, head, strength) {
+    for (let k = 0; k < 16; k++) {
+      const t = head - k * 0.018;
+      if (t < 0 || t > 1) continue;
+      const p = arcPoint(from, to, t, bow);
+      gctx.globalAlpha = strength * (1 - k / 16);
+      gctx.fillStyle = k < 3 ? cometTone : color;
+      gctx.beginPath();
+      gctx.arc(p.x, p.y, 3 * (1 - k / 20), 0, Math.PI * 2);
+      gctx.fill();
     }
   }
 
-  function selectAgent(agentKey, cooldownKey = null) {
-    const idx = FAILOVER_ORDER.indexOf(agentKey);
-    if (idx !== -1) activeAgentIdx = idx;
-    const info = AGENTS_INFO[agentKey];
-    if (!info) return;
+  // Link each lit star to its nearest earlier one: a tree, like a drawn constellation
+  function drawConstellation(list) {
+    gctx.strokeStyle = tones[0];
+    gctx.lineWidth = 1.2;
+    gctx.globalAlpha = 0.6;
+    gctx.beginPath();
+    list.forEach((s, i) => {
+      if (!i) return;
+      const near = list.slice(0, i).reduce((best, o) => {
+        const d = s.r * s.r + o.r * o.r - 2 * s.r * o.r * Math.cos(s.a - o.a);
+        return !best || d < best.d ? { o, d } : best;
+      }, null).o;
+      gctx.moveTo(s.x, s.y);
+      gctx.lineTo(near.x, near.y);
+    });
+    gctx.stroke();
+  }
 
-    agentNodeEls.forEach((node) => {
-      const key = node.dataset.agent;
-      node.classList.toggle("active", key === agentKey);
-      if (cooldownKey) {
-        node.classList.toggle("cooldown", key === cooldownKey);
+  function renderGalaxy(now) {
+    const core = { x: gw / 2, y: gh / 2 };
+    const shown = intro * (1 - dive);
+    galaxyEl.style.visibility = shown > 0.004 ? "visible" : "hidden";
+    reactorCore.style.opacity = shown.toFixed(3);
+    reactorCore.style.scale = ((0.5 + 0.5 * intro) * (1 + dive * 2.2)).toFixed(3);
+    gctx.globalAlpha = 1;
+    gctx.clearRect(0, 0, gw, gh);
+    // Additive light only exists on dark pages
+    gctx.globalCompositeOperation = currentTheme === "dopamine" ? "source-over" : "lighter";
+
+    const glow = gctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, rx * 0.62);
+    glow.addColorStop(0, tones[0]);
+    glow.addColorStop(1, "transparent");
+    gctx.save();
+    gctx.translate(0, core.y * (1 - ry / rx));
+    gctx.scale(1, ry / rx);
+    gctx.globalAlpha = 0.2 * shown;
+    gctx.fillStyle = glow;
+    gctx.fillRect(0, -gh * 2, gw, gh * 6);
+    gctx.restore();
+
+    for (const d of dust) {
+      const p = project(d.r, d.a);
+      const size = d.size * (0.7 + 0.7 * p.depth);
+      gctx.globalAlpha = Math.max(0, d.alpha * shown);
+      gctx.fillStyle = tones[d.tone];
+      gctx.fillRect(p.x, p.y, size, size);
+    }
+
+    for (const s of stars) {
+      const p = project(s.r, s.a);
+      s.x = p.x;
+      s.y = p.y;
+      const lit = s === activeStar || (activeTier && s.tier === activeTier);
+      const dimmed = activeTier && !lit;
+      const scale = (0.76 + 0.36 * p.depth) * (0.4 + 0.6 * intro) * (1 + dive * 0.7);
+      s.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      s.el.style.opacity = (shown * (dimmed ? 0.2 : lit ? 1 : 0.74 + 0.26 * p.depth)).toFixed(3);
+      s.el.style.zIndex = String(Math.round(p.depth * 98) + 1);
+    }
+
+    if (activeTier) drawConstellation(stars.filter((s) => s.tier === activeTier));
+
+    pulses = pulses.filter((p) => now - p.start < 1500);
+    for (const p of pulses) {
+      const t = (now - p.start) / 1500;
+      drawArc(core, p.star, 40, p.star.color, 0.22 * Math.sin(t * Math.PI), 1);
+      drawComet(core, p.star, 40, p.star.color, t * 1.25, 0.6);
+    }
+
+    if (relay) {
+      const t = (now - relay.start) / 1100;
+      if (t >= 1.3) {
+        relay = null;
       } else {
-        node.classList.remove("cooldown");
+        drawArc(relay.from, relay.to, 110, relay.to.color, 0.75 * (1 - t / 1.3), 2);
+        drawComet(relay.from, relay.to, 110, relay.to.color, t * 1.1, 1);
       }
-    });
-
-    beamPathEls.forEach((beam) => {
-      beam.classList.toggle("active", beam.dataset.beam === agentKey);
-    });
-    beamPulseEls.forEach((pulse) => {
-      pulse.classList.toggle("active", pulse.dataset.beamPulse === agentKey);
-    });
-    if (reactorCore && !cooldownKey) {
-      reactorCore.classList.remove("surging");
-      void reactorCore.offsetWidth;
-      reactorCore.classList.add("surging");
-      setTimeout(() => reactorCore.classList.remove("surging"), 780);
     }
 
-    if (agentKey !== "open") {
-      ecoPillEls.forEach((p) => p.classList.remove("active"));
+    drawArc(core, activeStar, 50, activeStar.color, 0.7 * shown, 2);
+    if (!prefersReducedMotion.matches) {
+      drawComet(core, activeStar, 50, activeStar.color, ((now % 1700) / 1700) * 1.3, 0.95 * shown);
     }
+    gctx.globalCompositeOperation = "source-over";
+  }
 
-    renderReadout(info.cmd, info.desc, info.method, info.role);
+  function galaxyFrame(now) {
+    if (!galaxyVisible || prefersReducedMotion.matches) return;
+    requestAnimationFrame(galaxyFrame);
+    if (document.hidden) return;
+    const dt = Math.max(0, Math.min(0.1, (now - galaxyLast) / 1000));
+    galaxyLast = now;
 
-    const nextKey = FAILOVER_ORDER[(activeAgentIdx + 1) % FAILOVER_ORDER.length];
-    if (failoverChainBadge) {
-      failoverChainBadge.textContent = `${AGENTS_INFO[agentKey].label} → ${AGENTS_INFO[nextKey].label}`;
+    if (!drag) {
+      const cruise = hoveringStar ? 0 : 0.055;
+      spinSpeed += (cruise - spinSpeed) * Math.min(1, dt * 3.5);
+      spin += spinSpeed * dt;
+    }
+    if (now > nextPulseAt && intro === 1 && dive < 0.2) {
+      pulses.push({ star: stars[Math.floor(Math.random() * stars.length)], start: now });
+      nextPulseAt = now + 650 + Math.random() * 700;
+    }
+    renderGalaxy(now);
+  }
+
+  // Without a running loop (reduced motion), state changes draw one still frame
+  function refreshGalaxy() {
+    if (prefersReducedMotion.matches) {
+      intro = 1;
+      relay = null;
+      renderGalaxy(0);
     }
   }
 
-  agentNodeEls.forEach((node) => {
-    node.addEventListener("click", () => selectAgent(node.dataset.agent));
-  });
+  function resizeGalaxy() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    gw = galaxyEl.clientWidth;
+    gh = galaxyEl.clientHeight;
+    galaxyCanvas.width = Math.floor(gw * dpr);
+    galaxyCanvas.height = Math.floor(gh * dpr);
+    gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rx = Math.min(690, gw / 2 - (gw < 720 ? 26 : 60));
+    ry = gh / 2 - 58;
+    renderGalaxy(performance.now());
+  }
 
-  ecoPillEls.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const ecoKey = pill.dataset.eco;
-      const eco = ECO_MODELS[ecoKey];
-      if (!eco) return;
-      selectAgent("open");
-      ecoPillEls.forEach((p) => p.classList.toggle("active", p === pill));
-      renderReadout(eco.cmd, eco.desc, eco.method, eco.role);
+  function surgeCore() {
+    reactorCore.classList.remove("surging");
+    void reactorCore.offsetWidth;
+    reactorCore.classList.add("surging");
+    setTimeout(() => reactorCore.classList.remove("surging"), 780);
+  }
+
+  function nextInChain(id) {
+    return FAILOVER_ORDER[(FAILOVER_ORDER.indexOf(id) + 1) % FAILOVER_ORDER.length];
+  }
+
+  function selectStar(id, cooldownId = null) {
+    activeStar = starById[id];
+    const tier = TIERS[activeStar.tier];
+    stars.forEach((s) => {
+      const on = s === activeStar;
+      s.el.classList.toggle("active", on);
+      s.el.classList.toggle("cooldown", s.id === cooldownId);
+      s.el.setAttribute("aria-pressed", String(on));
+      s.el.tabIndex = on ? 0 : -1;
     });
-  });
+    readoutName.textContent = activeStar.name;
+    readoutLogo.src = `assets/logos/${id}.svg`;
+    readoutCmd.textContent = activeStar.cmd;
+    readoutDesc.textContent = activeStar.desc;
+    readoutMeta.innerHTML = `
+      <span>接入方式 <strong>${escapeHtml(tier.method)}</strong></span>
+      <span>调度定位 <strong>${escapeHtml(activeStar.role || tier.role)}</strong></span>
+      <span>审核铁律 <strong>生产者绝不自审</strong></span>
+    `;
+    failoverChainBadge.textContent = `${activeStar.name} → ${starById[nextInChain(id)].name}`;
+    refreshGalaxy();
+  }
+
+  function selectTier(tier) {
+    activeTier = tier;
+    legendBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tier === tier)));
+    refreshGalaxy();
+  }
 
   function triggerFailover() {
-    const prevKey = FAILOVER_ORDER[activeAgentIdx];
-    const nextIdx = (activeAgentIdx + 1) % FAILOVER_ORDER.length;
-    const nextKey = FAILOVER_ORDER[nextIdx];
-
-    if (reactorCore) {
-      reactorCore.classList.add("surging");
-      setTimeout(() => reactorCore.classList.remove("surging"), 520);
-    }
-
-    selectAgent(nextKey, prevKey);
-    showToast(
-      `[自动换模已记入 repairs] ${AGENTS_INFO[prevKey].label} 额度耗尽进入 10 分钟冷却 → ${AGENTS_INFO[nextKey].label} 携 trace 无缝接棒`
-    );
+    const from = activeStar;
+    const to = starById[nextInChain(from.id)];
+    selectTier(null);
+    relay = { from, to, start: performance.now() };
+    surgeCore();
+    selectStar(to.id, from.id);
+    showToast(`[自动换模已记入 repairs] ${from.name} 额度耗尽进入 10 分钟冷却 → ${to.name} 携 trace 无缝接棒`);
   }
 
-  if (failoverTrigger) failoverTrigger.addEventListener("click", triggerFailover);
-  if (reactorCore) reactorCore.addEventListener("click", triggerFailover);
+  stars.forEach((s, i) => {
+    s.el.addEventListener("click", () => {
+      if (dragMoved) return;
+      if (activeTier && s.tier !== activeTier) selectTier(null);
+      surgeCore();
+      selectStar(s.id);
+    });
+    s.el.addEventListener("pointerenter", () => { hoveringStar = true; });
+    s.el.addEventListener("pointerleave", () => { hoveringStar = false; });
+    s.el.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = stars[(i + step + stars.length) % stars.length];
+      selectTier(null);
+      selectStar(next.id);
+      next.el.focus({ preventScroll: true });
+    });
+  });
+
+  legendBtns.forEach((btn) => {
+    const count = document.createElement("span");
+    count.textContent = MODELS.filter((m) => m.tier === btn.dataset.tier).length;
+    btn.appendChild(count);
+    btn.addEventListener("click", () => selectTier(activeTier === btn.dataset.tier ? null : btn.dataset.tier));
+  });
+
+  // Drag sideways to turn the galaxy; releasing keeps a little momentum
+  galaxyEl.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, startX: e.clientX, t: performance.now() };
+    dragMoved = false;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    if (!dragMoved && Math.abs(e.clientX - drag.startX) < 6) return;
+    dragMoved = true;
+    galaxyEl.classList.add("dragging");
+    const now = performance.now();
+    const turn = -(e.clientX - drag.x) / rx;
+    spin += turn;
+    spinSpeed = Math.max(-2.5, Math.min(2.5, turn / Math.max(0.016, (now - drag.t) / 1000)));
+    drag.x = e.clientX;
+    drag.t = now;
+    refreshGalaxy();
+  }, { passive: true });
+  ["pointerup", "pointercancel"].forEach((type) => window.addEventListener(type, () => {
+    drag = null;
+    galaxyEl.classList.remove("dragging");
+  }));
+
+  failoverTrigger.addEventListener("click", triggerFailover);
+  reactorCore.addEventListener("click", () => { if (!dragMoved) triggerFailover(); });
+  new MutationObserver(() => { readGalaxyTones(); refreshGalaxy(); }).observe(root, { attributeFilter: ["data-theme"] });
+  new ResizeObserver(resizeGalaxy).observe(galaxyEl);
+  new IntersectionObserver(([entry]) => {
+    const wasVisible = galaxyVisible;
+    galaxyVisible = entry.isIntersecting;
+    if (galaxyVisible && !wasVisible) requestAnimationFrame(galaxyFrame);
+  }, { threshold: 0.08 }).observe(galaxyEl);
+
+  readGalaxyTones();
+  selectStar("codex");
+
+  /* ------------------------------------------------------------------------
+     One Scroll Clock
+     Every scroll effect reads smoothY, a damped copy of the scroll position, so
+     sections hand over to each other continuously and play backwards as well.
+     ------------------------------------------------------------------------ */
+  const heroStage = document.querySelector(".workbench-stage");
+  const journeyEl = document.getElementById("journey");
+  const journeySteps = [...journeyEl.querySelectorAll(".j-step")];
+  const railEl = document.getElementById("j-rail");
+  const railBtns = [...railEl.querySelectorAll("button")];
+  const isoStack = document.getElementById("iso-stack");
+  const flowGlow = document.getElementById("flow-glow");
+  const flowEls = [...document.querySelectorAll(
+    ".hero-header, .section-head, .overclock-wrap, .galaxy-legend, .agent-readout, .metric-item, .arch-stack-stage, .arch-detail, .lab-filters, .lab-card, .start-card"
+  )];
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const ramp = (v, from, to) => {
+    const t = clamp01((v - from) / (to - from));
+    return t * t * (3 - 2 * t);
+  };
+  let vh = window.innerHeight;
+  let maxScroll = 0;
+  let smoothY = window.scrollY;
+  let motionRunning = false;
+  let motionLast = 0;
+  let boxes = new Map();
+  let glowStops = [];
+
+  // offsetTop ignores transforms, so boxes stay correct while things are moving
+  function pageBox(el) {
+    let top = 0;
+    for (let node = el; node; node = node.offsetParent) top += node.offsetTop;
+    return { top, left: el.offsetLeft, height: el.offsetHeight };
+  }
+
+  function measure() {
+    vh = window.innerHeight;
+    maxScroll = document.documentElement.scrollHeight - vh;
+    boxes = new Map([...flowEls, heroStage, galaxyEl, journeyEl, isoStack].map((el) => [el, pageBox(el)]));
+    const g = boxes.get(galaxyEl);
+    const j = boxes.get(journeyEl);
+    const mid = (id) => {
+      const b = pageBox(document.getElementById(id));
+      return b.top + Math.min(b.height / 2, vh * 0.6);
+    };
+    glowStops = [
+      { at: 0, x: 50, y: 8, color: "var(--accent)" },
+      { at: g.top + g.height / 2, x: 50, y: 46, color: "var(--accent)" },
+      { at: j.top + vh / 2, x: 76, y: 50, color: null },
+      { at: j.top + j.height - vh / 2, x: 76, y: 50, color: null },
+      { at: mid("architecture"), x: 26, y: 52, color: "var(--accent)" },
+      { at: mid("playground"), x: 82, y: 34, color: "var(--accent-2)" },
+      { at: mid("start"), x: 50, y: 62, color: "var(--accent)" }
+    ];
+    wakeMotion();
+  }
+
+  function renderFlow() {
+    for (const el of flowEls) {
+      const b = boxes.get(el);
+      const top = b.top + (el.classList.contains("lab-card") && b.left > 100 ? 56 : 0);
+      // Near the page end there is less scroll left, so the entry range shortens
+      const room = Math.max(1, Math.min(vh * 0.28, maxScroll + vh - top));
+      const enter = ramp(smoothY + vh - top, 0, room);
+      const leave = ramp(smoothY - (b.top + b.height), -vh * 0.2, 0);
+      const key = `${enter.toFixed(3)}|${leave.toFixed(3)}`;
+      if (el.flowKey === key) continue;
+      el.flowKey = key;
+      el.style.opacity = (enter * (1 - leave)).toFixed(3);
+      el.style.translate = `0 ${((1 - enter) * 72 - leave * 30).toFixed(1)}px`;
+      el.style.scale = (1 - (1 - enter) * 0.05 - leave * 0.04).toFixed(4);
+    }
+  }
+
+  function renderHandovers() {
+    const stage = boxes.get(heroStage);
+    const stageEnd = stage.top + stage.height;
+    heroStage.style.setProperty("--flat", ramp(smoothY, 0, vh * 0.42).toFixed(4));
+    heroStage.style.setProperty("--leave", ramp(smoothY, stageEnd - vh * 0.62, stageEnd - vh * 0.12).toFixed(4));
+
+    const g = boxes.get(galaxyEl);
+    intro = ramp(smoothY + vh, g.top + vh * 0.04, g.top + vh * 0.72);
+    dive = ramp(smoothY, g.top + g.height * 0.22, g.top + g.height * 0.9);
+
+    const iso = boxes.get(isoStack);
+    isoStack.parentElement.style.setProperty("--spread", ramp(smoothY + vh, iso.top + vh * 0.1, iso.top + vh * 0.75).toFixed(4));
+  }
+
+  function renderJourney() {
+    const j = boxes.get(journeyEl);
+    const travel = j.height - vh;
+    const count = journeySteps.length;
+    const pos = clamp01((smoothY - j.top) / travel) * count;
+    const arrive = ramp(smoothY, j.top - vh * 0.75, j.top - vh * 0.2);
+    const depart = ramp(smoothY, j.top + travel + vh * 0.2, j.top + travel + vh * 0.62);
+    const current = Math.min(count - 1, Math.floor(pos));
+
+    journeySteps.forEach((step, i) => {
+      // Both sides of a handover share one ramp, so the steps travel as a single belt:
+      // always the same distance apart, never overlapping and never an empty frame
+      const enter = i === 0 ? arrive : ramp(pos, i - 0.15, i + 0.11);
+      const leave = i === count - 1 ? depart : ramp(pos, i + 0.85, i + 1.11);
+      const shown = enter * (1 - leave);
+      step.style.visibility = shown > 0.002 ? "visible" : "hidden";
+      if (shown <= 0.002) return;
+      step.style.opacity = shown.toFixed(3);
+      step.style.setProperty("--y", ((i ? 1 - enter : 0) - (i < count - 1 ? leave : 0)).toFixed(4));
+      step.style.setProperty("--p", clamp01((pos - i + (i ? 0.02 : 0)) / 0.66).toFixed(4));
+    });
+    // The next heading reaches the rail's spot exactly when the journey ends
+    railEl.style.opacity = (arrive * (1 - ramp(smoothY, j.top + travel - vh * 0.12, j.top + travel))).toFixed(3);
+    railBtns.forEach((btn, i) => {
+      btn.style.setProperty("--fill", clamp01(pos - i).toFixed(3));
+      btn.classList.toggle("on", i === current);
+    });
+    return journeySteps[current].style.getPropertyValue("--j-c");
+  }
+
+  function renderGlow(journeyColor) {
+    const at = smoothY + vh / 2;
+    let i = 0;
+    while (i < glowStops.length - 2 && at > glowStops[i + 1].at) i++;
+    const a = glowStops[i];
+    const b = glowStops[i + 1];
+    const t = ramp(at, a.at, b.at);
+    const x = a.x + (b.x - a.x) * t;
+    const y = a.y + (b.y - a.y) * t;
+    flowGlow.style.transform = `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0)`;
+    const color = (t < 0.5 ? a : b).color || journeyColor;
+    if (flowGlow.flowColor !== color) {
+      flowGlow.flowColor = color;
+      flowGlow.style.setProperty("--glow-c", color);
+    }
+  }
+
+  function motionFrame(now) {
+    // A frame timestamp can predate wakeMotion(), so the elapsed time is floored at 0.
+    // No upper cap: this easing is stable at any step, and a cap turns slow frames into lag
+    const dt = Math.max(0, (now - motionLast) / 1000);
+    motionLast = now;
+    smoothY += (window.scrollY - smoothY) * (1 - Math.exp(-dt * 10));
+    motionRunning = Math.abs(window.scrollY - smoothY) > 0.2;
+    if (!motionRunning) smoothY = window.scrollY;
+    renderFlow();
+    renderHandovers();
+    renderGlow(renderJourney());
+    if (motionRunning) requestAnimationFrame(motionFrame);
+  }
+
+  function wakeMotion() {
+    if (motionRunning) return;
+    motionRunning = true;
+    motionLast = performance.now();
+    requestAnimationFrame(motionFrame);
+  }
+
+  railBtns.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
+      const j = pageBox(journeyEl);
+      window.scrollTo({ top: j.top + ((j.height - vh) * (i + 0.74)) / journeySteps.length, behavior: "smooth" });
+    });
+  });
+
+  if (!prefersReducedMotion.matches) {
+    window.addEventListener("scroll", wakeMotion, { passive: true });
+    window.addEventListener("resize", measure);
+    new ResizeObserver(measure).observe(document.body);
+    measure();
+  }
 
   /* ------------------------------------------------------------------------
      Section 3: 5-Layer Isometric Exploded Architecture
@@ -1184,9 +1612,9 @@
   });
 
   /* ------------------------------------------------------------------------
-     Silky Pointer Spotlight & Scroll-Triggered Staggered Reveal
+     Pointer Spotlight
      ------------------------------------------------------------------------ */
-  const spotlightTargets = document.querySelectorAll(".lab-card, .agent-node");
+  const spotlightTargets = document.querySelectorAll(".lab-card");
   spotlightTargets.forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       if (prefersReducedMotion.matches) return;
@@ -1196,33 +1624,13 @@
     }, { passive: true });
   });
 
-  const revealTargets = document.querySelectorAll(".section-head, .metric-item, .lab-card, .arch-detail, .start-card");
-  if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
-    revealTargets.forEach((el, idx) => {
-      el.classList.add("reveal");
-      el.style.setProperty("--reveal-delay", `${(idx % 4) * 55}ms`);
-    });
-    const revealObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-    revealTargets.forEach((el) => revealObs.observe(el));
-  }
-
   /* ------------------------------------------------------------------------
      Section 5: Quick Start Tabs & Copyable Commands
      ------------------------------------------------------------------------ */
   const START_TABS = {
     exe: {
-      title: "一键下载安装：Windows 原生桌面版（v0.6.2）",
-      desc: "内置 Python 运行时与系统 WebView2 无边框窗口，全新 34px Antigravity 级紧凑顶栏与双态还原按钮、就近锚定外观特效面板，集成 17 套主流模型预设、无限自定义 Agent、Claude 风格 Context 监控压缩、额度下次恢复倒计时与受控 Windows 电脑操控，默认仅监听 http://127.0.0.1:8765。",
+      title: "一键下载安装：Windows 原生桌面版（v0.7.0 · 旗舰大版本）",
+      desc: "全面对标 Claude Code & Antigravity：新增 9 模块「Agent 能力中心」（并行派子任务、多智能体 Swarm 协作室、Chrome CDP 浏览器代理、实时桌面画布操控、/rewind 检查点回滚与可视化 Git 审查、手机扫码远程控制、DSH 分布式 SSH & 联网搜索、定时调度、权限规则矩阵与预算告警）、多模态截图粘贴 + @文件 提及 + 语音交互，以及「多巴胺糖果 / 多巴胺霓虹」主题与泡泡特效，默认仅监听 http://127.0.0.1:8765。",
       downloads: [
         { label: "下载安装向导 Setup.exe（推荐）", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe", primary: true },
         { label: "下载免安装版 MetaAgent.exe", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/MetaAgent.exe", primary: false },
@@ -1320,7 +1728,22 @@
      Navbar Active Section Scroll Spy
      ------------------------------------------------------------------------ */
   const navLinks = document.querySelectorAll(".nav-link[data-section]");
-  const observedSections = ["hero", "hub", "architecture", "playground", "start"]
+  const navGlider = document.createElement("span");
+  navGlider.className = "nav-glider";
+  navGlider.setAttribute("aria-hidden", "true");
+  document.querySelector(".nav-links").prepend(navGlider);
+
+  function moveGlider() {
+    const link = document.querySelector(".nav-link.active");
+    navGlider.style.opacity = link ? "1" : "0";
+    if (!link) return;
+    navGlider.style.width = `${link.offsetWidth}px`;
+    navGlider.style.transform = `translateX(${link.offsetLeft}px)`;
+  }
+  // Link widths change with the theme's typeface
+  new ResizeObserver(moveGlider).observe(document.querySelector(".nav-links"));
+
+  const observedSections = ["hero", "hub", "journey", "architecture", "playground", "start"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -1333,6 +1756,7 @@
             navLinks.forEach((link) => {
               link.classList.toggle("active", id !== "hero" && link.dataset.section === id);
             });
+            moveGlider();
           }
         });
       },
