@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="optical">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta-Agent · 多智能体本地调度台 | Orchestrate Every Agent, Locally</title>
+  <meta name="description" content="Meta-Agent 是面向 Windows 的开放式本地多智能体调度台：内置 Codex、Claude、Antigravity、DeepSeek 深度适配，并支持将市面上任意主流、开源与本地大模型融入同一工作台，完成规划、沙箱开发、跨模型独立复审与 /goal 无人值守交付。" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic Theme-Adaptive Ambient Canvas (30fps capped, pauses when hidden, respects reduced-motion) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="theme-atmosphere" aria-hidden="true"></div>
+  <div class="theme-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Glass Capsule Navbar -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-pill" aria-label="主导航">
+      <a href="#hero" class="nav-brand" aria-label="Meta-Agent 首页">
+        <img src="assets/brand-mark.svg" alt="Meta-Agent" class="brand-icon" width="24" height="24" />
+        <span class="brand-wordmark">Meta-Agent</span>
+      </a>
+
+      <div class="nav-links" role="navigation">
+        <a href="#hub" class="nav-link" data-section="hub">调度中枢</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">五层架构</a>
+        <a href="#playground" class="nav-link" data-section="playground">能力实验</a>
+        <a href="#start" class="nav-link" data-section="start">快速上手</a>
+      </div>
+
+      <div class="nav-divider" aria-hidden="true"></div>
+
+      <!-- Tri-Theme Aesthetic Switcher -->
+      <div class="theme-switcher" role="group" aria-label="切换网站美学风格">
+        <button type="button" class="theme-btn active" data-theme-target="optical" title="星穹光学 · 参考 One 光学暗黑工作台">
+          <span class="theme-dot theme-dot-optical"></span>
+          <span>星穹</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-target="cyber" title="赛博脉冲 · 霓虹全息网格 HUD">
+          <span class="theme-dot theme-dot-cyber"></span>
+          <span>赛博</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-target="guofeng" title="玄墨国风 · 现代新中式宣墨鎏金">
+          <span class="theme-dot theme-dot-guofeng"></span>
+          <span>玄墨</span>
+        </button>
+      </div>
+
+      <a href="#start" class="nav-cta">
+        <span>本地部署</span>
+        <span class="nav-cta-arrow" aria-hidden="true">↓</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="section hero-section">
+      <div class="hero-header">
+        <div class="hero-eyebrow" id="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span class="eyebrow-text">OPEN MULTI-AGENT ORCHESTRATOR · ANY MODEL · WINDOWS NATIVE</span>
+          <span class="guofeng-seal" aria-hidden="true">御</span>
+        </div>
+
+        <div class="hero-logo-lockup">
+          <img src="assets/brand-mark.svg" alt="Meta-Agent 标识" class="hero-mark" width="56" height="56" />
+          <h1 class="hero-title">Meta-Agent</h1>
+        </div>
+
+        <p class="hero-tagline" id="hero-tagline">万模兼容，一屏统御。原生直连，本地闭环。</p>
+        <p class="hero-subtitle">
+          内置 <strong>Codex</strong>、<strong>Claude</strong>、<strong>Antigravity</strong>、<strong>DeepSeek</strong> 旗舰直连与 <strong>17 套主流模型预设</strong>（含 Grok、Kimi、Qwen、GLM、Gemini、MiniMax、Ollama），在同一座本地调度台完成总管规划、跨模型独立复审、副本沙箱、<strong>Windows 电脑桌面控制</strong>与 <code>/goal</code> 无人值守。
+        </p>
+
+        <!-- Quick Aesthetic Switch Hint -->
+        <div class="hero-style-bar" aria-label="风格切换预览">
+          <span class="style-bar-label">美学皮肤</span>
+          <button type="button" class="style-chip active" data-theme-target="optical">星穹光学 Optical</button>
+          <button type="button" class="style-chip" data-theme-target="cyber">赛博脉冲 Cyber</button>
+          <button type="button" class="style-chip" data-theme-target="guofeng">玄墨丹青 Guofeng</button>
+        </div>
+      </div>
+
+      <!-- Interactive Live Meta-Agent Frameless Desktop Window -->
+      <div class="workbench-stage">
+        <div class="workbench-glow" aria-hidden="true"></div>
+        <div class="workbench-window" id="hero-workbench" role="region" aria-label="Meta-Agent 桌面工作台交互演示">
+          <!-- Custom Frameless Titlebar -->
+          <div class="wb-titlebar">
+            <div class="wb-title-left">
+              <span class="wb-menu-btn" title="应用菜单（主题、动态背景、快捷键）">≡</span>
+              <img src="assets/brand-mark.svg" alt="" class="wb-mini-mark" width="16" height="16" />
+              <span class="wb-app-name">Meta-Agent</span>
+              <span class="wb-workspace-pill">
+                <span class="wb-folder-dot"></span>
+                <span>f:\meta agent</span>
+              </span>
+            </div>
+
+            <div class="wb-title-center" role="tablist" aria-label="工作台视图">
+              <button type="button" class="wb-view-tab active" data-wb-view="desk">工作台</button>
+              <button type="button" class="wb-view-tab" data-wb-view="workflow">可视化工作流</button>
+              <button type="button" class="wb-view-tab" data-wb-view="mcp">MCP 插件</button>
+            </div>
+
+            <div class="wb-title-right">
+              <div class="wb-agent-pills" title="内置 4 大官方 CLI + 开放模型扩展已就绪">
+                <span class="wb-agent-dot" style="--dot-c: var(--agent-codex)" title="Codex 已连接"></span>
+                <span class="wb-agent-dot" style="--dot-c: var(--agent-claude)" title="Claude 常驻会话"></span>
+                <span class="wb-agent-dot" style="--dot-c: var(--agent-antigravity)" title="Antigravity 常驻会话"></span>
+                <span class="wb-agent-dot" style="--dot-c: var(--agent-deepseek)" title="DeepSeek CLI 就绪"></span>
+                <span class="wb-agent-more">+N 模型</span>
+              </div>
+              <span class="wb-loopback">127.0.0.1:8765</span>
+              <div class="wb-win-controls" aria-hidden="true">
+                <span>─</span><span>□</span><span class="wb-win-close">×</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Pane Desktop Body -->
+          <div class="wb-body">
+            <!-- Left Sidebar: Projects & Live Tasks -->
+            <aside class="wb-sidebar" aria-label="项目与任务队列">
+              <div class="wb-sidebar-top">
+                <span class="wb-search-pill">⌘K / Ctrl+K 搜索项目与对话</span>
+              </div>
+
+              <div class="wb-project-group">
+                <div class="wb-project-header">
+                  <span>meta-agent</span>
+                  <span class="wb-badge">4 任务</span>
+                </div>
+
+                <button type="button" class="wb-task-item active" data-task-id="workflow">
+                  <div class="wb-task-row">
+                    <span class="wb-task-title">智能工作流 · 跨模型复审</span>
+                    <span class="wb-task-tag tag-running">执行中</span>
+                  </div>
+                  <div class="wb-task-meta">
+                    <img src="assets/logos/codex.svg" alt="Codex" width="13" height="13" />
+                    <span>总管 Codex → Claude · Antigravity 复审</span>
+                  </div>
+                  <div class="wb-mini-progress" aria-label="步骤进度 3/4">
+                    <span class="seg done"></span>
+                    <span class="seg done"></span>
+                    <span class="seg active"></span>
+                    <span class="seg"></span>
+                    <em class="seg-pct">78%</em>
+                  </div>
+                </button>
+
+                <button type="button" class="wb-task-item" data-task-id="goal">
+                  <div class="wb-task-row">
+                    <span class="wb-task-title">/goal 重构调度队列并发锁</span>
+                    <span class="wb-task-tag tag-auto">第 3/10 轮</span>
+                  </div>
+                  <div class="wb-task-meta">
+                    <img src="assets/logos/claude.svg" alt="Claude" width="13" height="13" />
+                    <span>自动审核 · 额度自动换模已触发</span>
+                  </div>
+                  <div class="wb-mini-progress" aria-label="步骤进度 4/5">
+                    <span class="seg done"></span>
+                    <span class="seg done"></span>
+                    <span class="seg done"></span>
+                    <span class="seg active"></span>
+                    <span class="seg"></span>
+                    <em class="seg-pct">84%</em>
+                  </div>
+                </button>
+
+                <button type="button" class="wb-task-item" data-task-id="sandbox">
+                  <div class="wb-task-row">
+                    <span class="wb-task-title">模块开发 · 增量备份与哈希校验</span>
+                    <span class="wb-task-tag tag-review">待审批合并</span>
+                  </div>
+                  <div class="wb-task-meta">
+                    <img src="assets/logos/antigravity.svg" alt="Antigravity" width="13" height="13" />
+                    <span>副本 jobs.sandboxes/ · unittest 全绿</span>
+                  </div>
+                  <div class="wb-mini-progress" aria-label="步骤进度 4/4">
+                    <span class="seg done"></span>
+                    <span class="seg done"></span>
+                    <span class="seg done"></span>
+                    <span class="seg done"></span>
+                    <em class="seg-pct">99%</em>
+                  </div>
+                </button>
+
+                <button type="button" class="wb-task-item" data-task-id="mcp">
+                  <div class="wb-task-row">
+                    <span class="wb-task-title">MCP 工具链 · 本地文件检索授权</span>
+                    <span class="wb-task-tag tag-wait">待确认</span>
+                  </div>
+                  <div class="wb-task-meta">
+                    <img src="assets/logos/deepseek.svg" alt="DeepSeek" width="13" height="13" />
+                    <span>STDIO · mcp-packages 独立隔离</span>
+                  </div>
+                  <div class="wb-mini-progress" aria-label="步骤进度 2/3">
+                    <span class="seg done"></span>
+                    <span class="seg active"></span>
+                    <span class="seg"></span>
+                    <em class="seg-pct">62%</em>
+                  </div>
+                </button>
+              </div>
+
+              <div class="wb-sidebar-footer">
+                <span class="wb-status-live"><i class="live-dot"></i> 本机运行 · 零云端中转</span>
+                <span class="wb-fps-chip">30 fps</span>
+              </div>
+            </aside>
+
+            <!-- Center Stage: Live Stream / Diff / Controls -->
+            <div class="wb-main">
+              <div class="wb-main-content" id="wb-main-content">
+                <!-- Populated dynamically by app.js -->
+              </div>
+
+              <!-- Interactive Composer & 4-Tier Permission Bar -->
+              <div class="wb-composer">
+                <div class="wb-perm-bar" role="group" aria-label="演示权限档位切换">
+                  <span class="wb-perm-label">任务权限：</span>
+                  <button type="button" class="wb-perm-btn" data-perm="readonly">只读</button>
+                  <button type="button" class="wb-perm-btn" data-perm="execute">允许执行</button>
+                  <button type="button" class="wb-perm-btn active" data-perm="autoreview">自动审核</button>
+                  <button type="button" class="wb-perm-btn" data-perm="full">最高权限</button>
+                  <span class="wb-perm-hint" id="wb-perm-hint">独立 Agent 只读核对后代批，红线永交人工</span>
+                </div>
+                <div class="wb-input-row">
+                  <span class="wb-prompt-caret">›</span>
+                  <span class="wb-prompt-text" id="wb-prompt-text">点击左侧任意任务切换调度现场，或点击上方权限档位体验实时约束…</span>
+                  <button type="button" class="wb-action-pill" id="wb-demo-action">模拟「接着做」</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Rail: Project Files & Live Trace -->
+            <aside class="wb-files" aria-label="项目文件与追踪记录">
+              <div class="wb-files-header">
+                <span>项目文件 &amp; 进度轨迹</span>
+                <span class="wb-backup-pill" title="执行前自动增量备份，单文件 20MB 内">已增量备份</span>
+              </div>
+              <ul class="wb-file-tree" id="wb-file-tree">
+                <li class="ft-dir">▾ meta_agent/</li>
+                <li class="ft-file active"><span>scheduler.py</span><em>+42 -8</em></li>
+                <li class="ft-file"><span>rework.py</span><em>+19</em></li>
+                <li class="ft-file"><span>module_dev.py</span><em>SHA-256</em></li>
+                <li class="ft-file"><span>unattended.py</span><em>/goal</em></li>
+                <li class="ft-dir">▾ data/</li>
+                <li class="ft-file muted"><span>jobs.sqlite3</span><em>本地</em></li>
+                <li class="ft-file muted"><span>jobs.backups/</span><em>可撤回</em></li>
+                <li class="ft-file muted"><span>jobs.sandboxes/</span><em>隔离</em></li>
+              </ul>
+              <div class="wb-trace-box">
+                <div class="wb-trace-title">实时 Trace（步骤完成即清除）</div>
+                <div class="wb-trace-log" id="wb-trace-log">
+                  <div><time>14:02:11</time> [步骤 3/4] 独立审核核对差异块</div>
+                  <div><time>14:02:14</time> 未涉及代码 100% 逐字保留</div>
+                  <div><time>14:02:16</time> python -m unittest → 22 suites OK</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue">
+        <span>PYTHON STDLIB · WEBVIEW2 · LOCAL-FIRST</span>
+        <div class="scroll-line" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: MULTI-AGENT HUB ================= -->
+    <section id="hub" class="section hub-section">
+      <div class="section-head">
+        <p class="section-kicker">CODEX · CLAUDE · ANTIGRAVITY · DEEPSEEK · GEMINI · KIMI · QWEN · OLLAMA · ANY MODEL</p>
+        <h2 class="display-title">
+          <span class="grad-primary">万模兼容</span>
+          <span class="title-plus" aria-hidden="true">+</span>
+          <span class="grad-secondary">自治调度</span>
+        </h2>
+        <p class="section-lead">不绑定任何单一厂商。内置旗舰深度直连，并以开放适配器与 CLI / MCP 协议，将市面上所有主流云端、开源及本地大模型自由编排、独立互审与自动接棒。</p>
+      </div>
+
+      <!-- Failover Trigger Pill -->
+      <div class="overclock-wrap">
+        <button type="button" class="overclock-pill" id="failover-trigger">
+          <span class="pulse-dot"></span>
+          <span id="failover-label">点击触发 · 模拟额度耗尽跨模型自动接棒</span>
+          <code class="overclock-code" id="failover-chain-badge">Codex → Claude</code>
+        </button>
+      </div>
+
+      <!-- Concentric Orbital Reactor + 5 Optical Nodes (4 Built-in + Open Ecosystem) -->
+      <div class="hub-reactor" id="hub-reactor">
+        <div class="orbital-rings" aria-hidden="true">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+
+        <div class="reactor-core" id="reactor-core" title="点击触发跨模型自动接棒">
+          <span class="core-conic-halo" aria-hidden="true"></span>
+          <img src="assets/brand-mark.svg" alt="Meta-Agent Core" width="44" height="44" />
+          <span class="core-ring-wave" aria-hidden="true"></span>
+          <span class="core-ring-wave wave-2" aria-hidden="true"></span>
+        </div>
+
+        <!-- SVG Optical Fiber Beams + Animated Energy Pulses connecting core to all 5 nodes -->
+        <svg class="hub-beams" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam-grad-codex" x1="50%" y1="0%" x2="10%" y2="100%">
+              <stop offset="0%" stop-color="#7a74f2" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#7a74f2" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="beam-grad-claude" x1="50%" y1="0%" x2="30%" y2="100%">
+              <stop offset="0%" stop-color="#d97757" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#d97757" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="beam-grad-antigravity" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#2f9e62" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#2f9e62" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="beam-grad-deepseek" x1="50%" y1="0%" x2="70%" y2="100%">
+              <stop offset="0%" stop-color="#4d6bfe" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#4d6bfe" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="beam-grad-open" x1="50%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#f5b855" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          <path class="beam-path active" data-beam="codex" d="M 500 8 C 500 92, 100 72, 100 176" stroke="url(#beam-grad-codex)" />
+          <path class="beam-path" data-beam="claude" d="M 500 8 C 500 92, 300 80, 300 176" stroke="url(#beam-grad-claude)" />
+          <path class="beam-path" data-beam="antigravity" d="M 500 8 L 500 176" stroke="url(#beam-grad-antigravity)" />
+          <path class="beam-path" data-beam="deepseek" d="M 500 8 C 500 92, 700 80, 700 176" stroke="url(#beam-grad-deepseek)" />
+          <path class="beam-path" data-beam="open" d="M 500 8 C 500 92, 900 72, 900 176" stroke="url(#beam-grad-open)" />
+
+          <!-- Streaming Light Pulses along Active Fiber -->
+          <path class="beam-pulse active" data-beam-pulse="codex" d="M 500 8 C 500 92, 100 72, 100 176" stroke="#c8c4ff" />
+          <path class="beam-pulse" data-beam-pulse="claude" d="M 500 8 C 500 92, 300 80, 300 176" stroke="#ffbe9e" />
+          <path class="beam-pulse" data-beam-pulse="antigravity" d="M 500 8 L 500 176" stroke="#85f0b8" />
+          <path class="beam-pulse" data-beam-pulse="deepseek" d="M 500 8 C 500 92, 700 80, 700 176" stroke="#9ec0ff" />
+          <path class="beam-pulse" data-beam-pulse="open" d="M 500 8 C 500 92, 900 72, 900 176" stroke="#ffe5a3" />
+        </svg>
+
+        <!-- 5 Agent Selector Nodes: 4 Flagship Built-ins + Open Model Ecosystem -->
+        <div class="agent-nodes agent-nodes-5" role="tablist" aria-label="选择模型节点查看接入能力">
+          <button type="button" class="agent-node active" data-agent="codex" style="--agent-c: var(--agent-codex)">
+            <div class="agent-icon-box">
+              <img src="assets/logos/codex.svg" alt="Codex" width="30" height="30" />
+            </div>
+            <span class="agent-name">Codex</span>
+            <span class="agent-role-badge">内置旗舰 · 默认总管</span>
+          </button>
+
+          <button type="button" class="agent-node" data-agent="claude" style="--agent-c: var(--agent-claude)">
+            <div class="agent-icon-box">
+              <img src="assets/logos/claude.svg" alt="Claude" width="30" height="30" />
+            </div>
+            <span class="agent-name">Claude</span>
+            <span class="agent-role-badge">内置旗舰 · 常驻会话</span>
+          </button>
+
+          <button type="button" class="agent-node" data-agent="antigravity" style="--agent-c: var(--agent-antigravity)">
+            <div class="agent-icon-box">
+              <img src="assets/logos/antigravity.svg" alt="Antigravity" width="30" height="30" />
+            </div>
+            <span class="agent-name">Antigravity</span>
+            <span class="agent-role-badge">内置旗舰 · 视觉审核</span>
+          </button>
+
+          <button type="button" class="agent-node" data-agent="deepseek" style="--agent-c: var(--agent-deepseek)">
+            <div class="agent-icon-box">
+              <img src="assets/logos/deepseek.svg" alt="DeepSeek" width="30" height="30" />
+            </div>
+            <span class="agent-name">DeepSeek</span>
+            <span class="agent-role-badge">内置旗舰 · 沙箱推理</span>
+          </button>
+
+          <button type="button" class="agent-node agent-node-open" data-agent="open" style="--agent-c: var(--accent-2)">
+            <div class="agent-icon-box agent-icon-open" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="open-eco-grad" x1="2" y1="6" x2="30" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f5d7a1" />
+                    <stop offset="50%" stop-color="#6ea8fe" />
+                    <stop offset="100%" stop-color="#4cc88e" />
+                  </linearGradient>
+                </defs>
+                <path d="M11.2 11.2C8.1 11.2 5.6 13.35 5.6 16C5.6 18.65 8.1 20.8 11.2 20.8C14.1 20.8 15.8 18.1 16.9 16C18 13.9 19.7 11.2 22.6 11.2C25.5 11.2 27.6 13.35 27.6 16C27.6 18.65 25.5 20.8 22.6 20.8C19.7 20.8 18 18.1 16.9 16C15.8 13.9 14.1 11.2 11.2 11.2Z" stroke="url(#open-eco-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="5.5" r="1.8" fill="#f5d7a1"/>
+                <circle cx="16" cy="26.5" r="1.8" fill="#6ea8fe"/>
+              </svg>
+            </div>
+            <span class="agent-name">万模接入</span>
+            <span class="agent-role-badge">开放扩展 · 全生态</span>
+          </button>
+        </div>
+
+        <!-- Open Market Model Ecosystem Interactive Selector Strip with Miniature Brand Icons -->
+        <div class="ecosystem-ribbon" id="ecosystem-ribbon" aria-label="市面上可融入的模型与工具生态">
+          <span class="eco-label">开放生态兼容：</span>
+          <button type="button" class="eco-pill" data-eco="gemini">
+            <img src="assets/logos/gemini.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>Gemini</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="kimi">
+            <img src="assets/logos/kimi.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>Kimi</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="qwen">
+            <img src="assets/logos/qwen.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>Qwen 通义</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="glm">
+            <img src="assets/logos/glm.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>GLM 智谱</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="grok">
+            <img src="assets/logos/grok.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>Grok / xAI</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="minimax">
+            <img src="assets/logos/minimax.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>MiniMax</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="ollama">
+            <img src="assets/logos/ollama.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>Ollama 本地</span>
+          </button>
+          <button type="button" class="eco-pill" data-eco="custom">
+            <img src="assets/logos/custom.svg" alt="" class="eco-icon" width="15" height="15" />
+            <span>LM Studio / 任意兼容 API</span>
+          </button>
+        </div>
+
+        <!-- Silky Infinite Floating Model Marquee -->
+        <div class="eco-marquee" aria-hidden="true">
+          <div class="eco-marquee-track">
+            <span class="mq-item"><img src="assets/logos/codex.svg" alt="" width="14" height="14" />Codex</span>
+            <span class="mq-item"><img src="assets/logos/claude.svg" alt="" width="14" height="14" />Claude</span>
+            <span class="mq-item"><img src="assets/logos/antigravity.svg" alt="" width="14" height="14" />Antigravity</span>
+            <span class="mq-item"><img src="assets/logos/deepseek.svg" alt="" width="14" height="14" />DeepSeek</span>
+            <span class="mq-item"><img src="assets/logos/gemini.svg" alt="" width="14" height="14" />Gemini</span>
+            <span class="mq-item"><img src="assets/logos/grok.svg" alt="" width="14" height="14" />Grok</span>
+            <span class="mq-item"><img src="assets/logos/kimi.svg" alt="" width="14" height="14" />Kimi</span>
+            <span class="mq-item"><img src="assets/logos/qwen.svg" alt="" width="14" height="14" />Qwen</span>
+            <span class="mq-item"><img src="assets/logos/glm.svg" alt="" width="14" height="14" />GLM</span>
+            <span class="mq-item"><img src="assets/logos/minimax.svg" alt="" width="14" height="14" />MiniMax</span>
+            <span class="mq-item"><img src="assets/logos/ollama.svg" alt="" width="14" height="14" />Ollama</span>
+            <span class="mq-item"><img src="assets/logos/custom.svg" alt="" width="14" height="14" />OpenAI-Compatible</span>
+            <!-- Duplicate track for seamless loop -->
+            <span class="mq-item"><img src="assets/logos/codex.svg" alt="" width="14" height="14" />Codex</span>
+            <span class="mq-item"><img src="assets/logos/claude.svg" alt="" width="14" height="14" />Claude</span>
+            <span class="mq-item"><img src="assets/logos/antigravity.svg" alt="" width="14" height="14" />Antigravity</span>
+            <span class="mq-item"><img src="assets/logos/deepseek.svg" alt="" width="14" height="14" />DeepSeek</span>
+            <span class="mq-item"><img src="assets/logos/gemini.svg" alt="" width="14" height="14" />Gemini</span>
+            <span class="mq-item"><img src="assets/logos/grok.svg" alt="" width="14" height="14" />Grok</span>
+            <span class="mq-item"><img src="assets/logos/kimi.svg" alt="" width="14" height="14" />Kimi</span>
+            <span class="mq-item"><img src="assets/logos/qwen.svg" alt="" width="14" height="14" />Qwen</span>
+            <span class="mq-item"><img src="assets/logos/glm.svg" alt="" width="14" height="14" />GLM</span>
+            <span class="mq-item"><img src="assets/logos/minimax.svg" alt="" width="14" height="14" />MiniMax</span>
+            <span class="mq-item"><img src="assets/logos/ollama.svg" alt="" width="14" height="14" />Ollama</span>
+            <span class="mq-item"><img src="assets/logos/custom.svg" alt="" width="14" height="14" />OpenAI-Compatible</span>
+          </div>
+        </div>
+
+        <!-- Live CLI & Handover Status Readout -->
+        <div class="agent-readout" id="agent-readout">
+          <div class="readout-line">
+            <span class="readout-caret" id="readout-caret">›</span>
+            <code class="readout-cmd" id="readout-cmd">codex</code>
+            <span class="readout-sep">—</span>
+            <span class="readout-desc" id="readout-desc">默认总管规划、跨模型派单与内置出图；按会话编号续接，CLI 沙箱约束写入范围</span>
+            <span class="readout-cursor" aria-hidden="true"></span>
+          </div>
+          <div class="readout-meta" id="readout-meta">
+            <span>接入方式：<strong>官方 CLI 原生直连</strong></span>
+            <span>调度定位：<strong>默认总管 · 可与全网模型交叉互审</strong></span>
+            <span>审核铁律：<strong>生产者绝不自审</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Engineering Metrics -->
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-value">∞<span class="metric-unit"> 全模型</span></div>
+          <div class="metric-label">内置旗舰 + 开放式万模接入</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">100<span class="metric-unit">%</span></div>
+          <div class="metric-label">本机回环与 SQLite 存储</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">3<span class="metric-unit"> 轮</span></div>
+          <div class="metric-label">精准局部修改块返工</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">10<span class="metric-unit"> 轮 / 8h</span></div>
+          <div class="metric-label">/goal 无人值守自驱闭环</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: 5-LAYER EXPLODED ARCHITECTURE ================= -->
+    <section id="architecture" class="section arch-section">
+      <div class="section-head">
+        <p class="section-kicker">FIVE-LAYER LOCAL ARCHITECTURE</p>
+        <h2 class="section-title">五层解耦，层层可验。</h2>
+        <p class="section-lead">从无边框桌面外壳到副本沙箱、从权限红线到官方 CLI 与 MCP 隔离，点击任一层展开内部透视。</p>
+      </div>
+
+      <div class="arch-layout">
+        <!-- Left: Isometric 3D Exploded Glass Stack -->
+        <div class="arch-stack-stage" aria-label="五层架构三维透视图">
+          <div class="arch-lasers" aria-hidden="true">
+            <span class="laser laser-1"></span>
+            <span class="laser laser-2"></span>
+            <span class="laser laser-3"></span>
+          </div>
+
+          <div class="iso-stack" id="iso-stack">
+            <button type="button" class="iso-layer active" data-layer="0" style="--idx: 0">
+              <div class="layer-top-bar">
+                <span class="layer-code">L1 · DESKTOP SHELL</span>
+                <span class="layer-pill">WebView2 · 30fps</span>
+              </div>
+              <div class="layer-visual">
+                <span class="lv-chip">无边框标题栏</span>
+                <span class="lv-chip">拖拽分栏记忆</span>
+                <span class="lv-chip">动态星空/雷雨</span>
+              </div>
+            </button>
+
+            <button type="button" class="iso-layer" data-layer="1" style="--idx: 1">
+              <div class="layer-top-bar">
+                <span class="layer-code">L2 · ORCHESTRATION &amp; DAG</span>
+                <span class="layer-pill">Multi-Agent</span>
+              </div>
+              <div class="layer-visual">
+                <span class="lv-chip">总管只读拆解</span>
+                <span class="lv-chip">自定义防环路画板</span>
+                <span class="lv-chip">步骤折算进度</span>
+              </div>
+            </button>
+
+            <button type="button" class="iso-layer" data-layer="2" style="--idx: 2">
+              <div class="layer-top-bar">
+                <span class="layer-code">L3 · GUARDRAILS &amp; AUTO-REVIEW</span>
+                <span class="layer-pill">4 Tiers</span>
+              </div>
+              <div class="layer-visual">
+                <span class="lv-chip">默认只读不沿用</span>
+                <span class="lv-chip">跨模型独立代批</span>
+                <span class="lv-chip">红线关键词拦截</span>
+              </div>
+            </button>
+
+            <button type="button" class="iso-layer" data-layer="3" style="--idx: 3">
+              <div class="layer-top-bar">
+                <span class="layer-code">L4 · SANDBOX &amp; BACKUP ENGINE</span>
+                <span class="layer-pill">SHA-256</span>
+              </div>
+              <div class="layer-visual">
+                <span class="lv-chip">jobs.sandboxes 副本</span>
+                <span class="lv-chip">增量备份 ≤20MB</span>
+                <span class="lv-chip">一键撤回改动</span>
+              </div>
+            </button>
+
+            <button type="button" class="iso-layer" data-layer="4" style="--idx: 4">
+              <div class="layer-top-bar">
+                <span class="layer-code">L5 · OPEN MODEL &amp; MCP RUNTIME</span>
+                <span class="layer-pill">Any LLM · 127.0.0.1</span>
+              </div>
+              <div class="layer-visual">
+                <span class="lv-chip">旗舰 CLI + 万模接入</span>
+                <span class="lv-chip">MCP 独立隔离安装</span>
+                <span class="lv-chip">SQLite 本地账本</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Active Layer Inspector -->
+        <div class="arch-detail" id="arch-detail">
+          <div class="arch-num-bg" id="arch-num-bg" aria-hidden="true">01</div>
+          <div class="arch-detail-tag" id="arch-detail-tag">L1 · 无边框原生桌面外壳</div>
+          <h3 class="arch-detail-title" id="arch-detail-title">纯标准库驱动，打开即是一整座控制室</h3>
+          <p class="arch-detail-desc" id="arch-detail-desc">
+            后端坚持 Python 标准库零膨胀依赖，桌面外壳经 pywebview 与系统自带 WebView2 渲染无边框窗口，缺少依赖时平滑回退 Edge 应用模式。内置浅色网格与深色星空/雷雨/萤火/星陨/窗影动态画布，严格限帧 30 fps 并在隐藏时自动休眠。
+          </p>
+
+          <div class="arch-specs" id="arch-specs">
+            <div class="spec-col">
+              <h4>可拖拽多窗工作区</h4>
+              <p>项目侧栏、文件预览与工作流子窗自由布局，尺寸持久保存</p>
+            </div>
+            <div class="spec-col">
+              <h4>原生 ConPTY 终端</h4>
+              <p>内置 pywinpty + xterm.js，直接承载项目命令与构建日志</p>
+            </div>
+            <div class="spec-col">
+              <h4>本地用量看板</h4>
+              <p>仅读取本机元数据，清晰标注覆盖范围与估算口径</p>
+            </div>
+          </div>
+
+          <div class="arch-controls">
+            <div class="arch-progress" role="tablist" aria-label="切换架构层级">
+              <button type="button" class="arch-seg active" data-layer="0" aria-label="第 1 层"></button>
+              <button type="button" class="arch-seg" data-layer="1" aria-label="第 2 层"></button>
+              <button type="button" class="arch-seg" data-layer="2" aria-label="第 3 层"></button>
+              <button type="button" class="arch-seg" data-layer="3" aria-label="第 4 层"></button>
+              <button type="button" class="arch-seg" data-layer="4" aria-label="第 5 层"></button>
+            </div>
+            <div class="arch-nav-btns">
+              <button type="button" class="icon-btn" id="arch-prev" aria-label="上一层">←</button>
+              <button type="button" class="icon-btn" id="arch-next" aria-label="下一层">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: INTERACTIVE ENGINEERING PLAYGROUND ================= -->
+    <section id="playground" class="section playground-section">
+      <div class="section-head">
+        <p class="section-kicker">INTERACTIVE CAPABILITY LAB</p>
+        <h2 class="section-title">安全与克制，藏在每一处细节里。</h2>
+        <p class="section-lead">于无声处，见真功夫。下面 8 项核心机制全部可点击试玩，直观体验 Meta-Agent 的真实工程边界。</p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="lab-filters" role="tablist" aria-label="筛选能力实验室卡片">
+        <button type="button" class="lab-filter active" data-filter="all">全部机制 (9)</button>
+        <button type="button" class="lab-filter" data-filter="safety">安全与护栏</button>
+        <button type="button" class="lab-filter" data-filter="orchestration">协同与自驱</button>
+        <button type="button" class="lab-filter" data-filter="runtime">生态与桌面控制</button>
+      </div>
+
+      <div class="lab-grid" id="lab-grid">
+        <!-- Card 1: 4-Tier Permission & Redline Tester -->
+        <article class="lab-card" data-category="safety">
+          <div class="lab-card-head">
+            <span class="lab-num">01</span>
+            <span class="lab-tag">安全护栏</span>
+          </div>
+          <h3>四档权限 × 红线拦截器</h3>
+          <p class="lab-desc">每个任务单独授权，默认只读且绝不沿用上次选择。切换档位并点击操作，查看实时放行与红线拦截判定。</p>
+          <div class="micro-demo">
+            <div class="micro-pills" id="perm-demo-tiers">
+              <button type="button" class="mpill" data-tier="0">只读</button>
+              <button type="button" class="mpill" data-tier="1">允许执行</button>
+              <button type="button" class="mpill active" data-tier="2">自动审核</button>
+              <button type="button" class="mpill" data-tier="3">最高权限</button>
+            </div>
+            <div class="micro-actions" id="perm-demo-actions">
+              <button type="button" class="mact active" data-act="edit">修改源码文件</button>
+              <button type="button" class="mact" data-act="del_backup">删除已备份文件</button>
+              <button type="button" class="mact" data-act="git_reset">git reset --hard</button>
+              <button type="button" class="mact" data-act="paid_api">调用付费/发布接口</button>
+            </div>
+            <div class="micro-result status-ok" id="perm-demo-result">
+              <strong>✓ 自动放行（工作目录已增量备份）</strong>
+              <span>允许执行及以上档位可直接写入工作目录，结束后支持一键撤回。</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Surgical Patch Rework & Independent Review -->
+        <article class="lab-card" data-category="orchestration">
+          <div class="lab-card-head">
+            <span class="lab-num">02</span>
+            <span class="lab-tag">跨模复审</span>
+          </div>
+          <h3>局部修改块返工，逐字保留原文</h3>
+          <p class="lab-desc">审核者绝不是生产者。返工只改审核指出的缺陷位置，未涉及内容逐字保留，最多 3 轮并自动换将攻坚。</p>
+          <div class="micro-demo">
+            <div class="micro-pills" id="rework-steps">
+              <button type="button" class="mpill active" data-rstep="0">1. 初稿</button>
+              <button type="button" class="mpill" data-rstep="1">2. 独立审出缺陷</button>
+              <button type="button" class="mpill" data-rstep="2">3. 仅合并修改块</button>
+              <button type="button" class="mpill" data-rstep="3">4. 复审通过</button>
+            </div>
+            <div class="rework-code-box" id="rework-code-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: /goal Autonomous Loop -->
+        <article class="lab-card" data-category="orchestration">
+          <div class="lab-card-head">
+            <span class="lab-num">03</span>
+            <span class="lab-tag">无人值守</span>
+          </div>
+          <h3><code>/goal</code> 目标自驱闭环</h3>
+          <p class="lab-desc">每轮执行后由另一模型只读核对固定验收清单，未达标自动转为下轮指令；最多 10 轮或 8 小时，连停 3 轮无进展自动止损。</p>
+          <div class="micro-demo">
+            <div class="goal-header">
+              <span class="goal-round" id="goal-round-label">第 1 / 10 轮 · 执行者：Codex · 验收者：Claude</span>
+              <button type="button" class="micro-btn" id="goal-next-btn">推进下一轮 →</button>
+            </div>
+            <ul class="goal-checklist" id="goal-checklist">
+              <li class="done">✓ 拆分异步调度锁并消除死锁</li>
+              <li class="pending">○ 补齐配额耗尽 10 分钟冷却单测</li>
+              <li class="pending">○ 全量 unittest 零失败通过</li>
+            </ul>
+            <div class="goal-footnote" id="goal-footnote">全模型额度耗尽时自动每 20 分钟重试，不丢上下文。</div>
+          </div>
+        </article>
+
+        <!-- Card 4: Module Sandbox & SHA-256 Conflict Guard -->
+        <article class="lab-card" data-category="safety">
+          <div class="lab-card-head">
+            <span class="lab-num">04</span>
+            <span class="lab-tag">零损沙箱</span>
+          </div>
+          <h3>副本开发与 SHA-256 防冲突合并</h3>
+          <p class="lab-desc">模块开发只在 <code>jobs.sandboxes/</code> 项目副本中写入并验证，合并前逐一比对原文件哈希，任一冲突整次中止。</p>
+          <div class="micro-demo">
+            <div class="sandbox-row">
+              <label class="toggle-label">
+                <input type="checkbox" id="sandbox-tamper-toggle" />
+                <span>模拟：原项目 <code>scheduler.py</code> 在开发期间被手动改过</span>
+              </label>
+            </div>
+            <div class="sandbox-hashes" id="sandbox-hashes">
+              <div><span>预期基准</span><code>a94f…31c8</code></div>
+              <div><span>当前原文件</span><code id="sandbox-current-hash">a94f…31c8</code></div>
+            </div>
+            <div class="sandbox-actions">
+              <button type="button" class="micro-btn" id="sandbox-merge-btn">校验哈希并合并回原项目</button>
+              <span class="sandbox-verdict" id="sandbox-verdict">等待审批合并</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Visual DAG Workflow & Cycle Guard -->
+        <article class="lab-card" data-category="orchestration">
+          <div class="lab-card-head">
+            <span class="lab-num">05</span>
+            <span class="lab-tag">可视画板</span>
+          </div>
+          <h3>自定义 DAG 画板与门禁同步</h3>
+          <p class="lab-desc">拖拽连线建立步骤依赖，保存时自动校验环路并拓扑排序；内置视频/科研模板与 G1–G4 审批门禁（G4 永由人工批准）。</p>
+          <div class="micro-demo">
+            <div class="dag-stage" id="dag-stage">
+              <button type="button" class="dag-node active" data-dag="plan">总管规划<small>Codex</small></button>
+              <span class="dag-arrow">→</span>
+              <button type="button" class="dag-node" data-dag="build">并行生产<small>Claude</small></button>
+              <span class="dag-arrow">→</span>
+              <button type="button" class="dag-node" data-dag="gate">G1-G3 门禁<small>Antigravity</small></button>
+              <span class="dag-arrow">→</span>
+              <button type="button" class="dag-node" data-dag="g4">G4 终审<small>仅人工</small></button>
+            </div>
+            <div class="dag-footer">
+              <span id="dag-info">节点详情：总管只读拆解目标，按依赖生成不可回环的拓扑序列。</span>
+              <button type="button" class="micro-btn-ghost" id="dag-cycle-btn">测试非法回环</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: MCP Safe Isolated Install -->
+        <article class="lab-card" data-category="runtime">
+          <div class="lab-card-head">
+            <span class="lab-num">06</span>
+            <span class="lab-tag">MCP 生态</span>
+          </div>
+          <h3>MCP 插件真伪核验与隔离安装</h3>
+          <p class="lab-desc">自动安装前先核对包是否声明为 MCP 服务，非 MCP 包坚决不装也不私自替换发布者；独立装入 <code>mcp-packages/</code>，不污染全局环境。</p>
+          <div class="micro-demo">
+            <div class="micro-pills" id="mcp-presets">
+              <button type="button" class="mpill active" data-pkg="valid">@modelcontextprotocol/server-git</button>
+              <button type="button" class="mpill" data-pkg="invalid">random-cli-helper</button>
+              <button type="button" class="mpill" data-pkg="http">Streamable HTTP</button>
+            </div>
+            <div class="micro-result status-ok" id="mcp-demo-result">
+              <strong>✓ 已验证 MCP 服务声明 · 隔离安装就绪</strong>
+              <span>安装目录：data/mcp-packages/server-git · 工具参数调用前须显式确认。</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7: Real Step Progress & Resume -->
+        <article class="lab-card" data-category="orchestration">
+          <div class="lab-card-head">
+            <span class="lab-num">07</span>
+            <span class="lab-tag">断点续跑</span>
+          </div>
+          <h3>真实步骤折算进度 &amp; 一键「接着做」</h3>
+          <p class="lab-desc">按 Agent 实际回报的 <code>【步骤 k/n】</code> 折算进度，绝不按时间虚估；中断后携带未完成步骤的 <code>trace</code> 无缝续跑，已完成步骤绝不重做。</p>
+          <div class="micro-demo">
+            <div class="resume-bar-wrap">
+              <div class="resume-segs" id="resume-segs">
+                <span class="rseg done">S1 规划</span>
+                <span class="rseg done">S2 编码</span>
+                <span class="rseg active" id="resume-s3">S3 测试 (进行中)</span>
+                <span class="rseg" id="resume-s4">S4 复审</span>
+              </div>
+              <span class="resume-pct" id="resume-pct">66%</span>
+            </div>
+            <div class="resume-controls">
+              <button type="button" class="micro-btn-ghost" id="resume-crash-btn">模拟意外中断</button>
+              <button type="button" class="micro-btn" id="resume-go-btn">接着做（保留 S1-S2）</button>
+            </div>
+            <div class="resume-note" id="resume-note">进行中：实时流经 /api/jobs/&lt;id&gt;/live 推送，不膨胀数据库。</div>
+          </div>
+        </article>
+
+        <!-- Card 8: ConPTY Terminal, Network Check & GitHub Read-Only -->
+        <article class="lab-card" data-category="runtime">
+          <div class="lab-card-head">
+            <span class="lab-num">08</span>
+            <span class="lab-tag">本地利器</span>
+          </div>
+          <h3>ConPTY 终端 · 网络体检 · GitHub 只读</h3>
+          <p class="lab-desc">内置 Windows ConPTY 终端、仅在配置后发起的 HTTPS 出口 IPv4 体检，以及按轮次手动授权的 GitHub 公开只读检索。</p>
+          <div class="micro-demo">
+            <div class="micro-pills" id="tool-tabs">
+              <button type="button" class="mpill active" data-tool="conpty">ConPTY 终端</button>
+              <button type="button" class="mpill" data-tool="network">网络体检</button>
+              <button type="button" class="mpill" data-tool="github">GitHub 只读</button>
+            </div>
+            <div class="console-preview" id="tool-preview">
+              <code>PS F:\meta agent&gt; python -m unittest discover -s tests -v</code>
+              <span class="c-ok">Ran 184 tests in 3.42s — OK (offline verified)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 9 (Full-Width Featured): Windows Computer Control & Desktop Automation -->
+        <article class="lab-card lab-card-wide" data-category="runtime">
+          <div class="lab-card-head">
+            <span class="lab-num">09</span>
+            <span class="lab-tag">桌面操控 · Win32 原生</span>
+          </div>
+          <div class="wide-card-grid">
+            <div class="wide-card-copy">
+              <h3>Windows 本机电脑控制 · 看屏、切窗、键鼠与剪贴板</h3>
+              <p class="lab-desc">
+                基于纯 Python 标准库与 Win32 原生接口构建（零第三方依赖），在「允许执行」及以上档位下赋予内置框架中的所有模型（Grok、Kimi、Qwen、GLM、Gemini、Claude、Ollama 等）直接操控电脑的能力——只读与沙箱模式严禁调用，系统高危程序与敏感热键自动拦截。
+              </p>
+              <div class="computer-tool-badges">
+                <span><code>desktop_list_windows</code> 窗口枚举</span>
+                <span><code>desktop_screenshot</code> 无依赖 PNG 截屏</span>
+                <span><code>desktop_mouse</code> 边界校验键鼠</span>
+                <span><code>desktop_keyboard</code> Unicode 输入/热键</span>
+                <span><code>desktop_clipboard</code> 剪贴板读写</span>
+                <span><code>desktop_open_app</code> 受审应用启动</span>
+              </div>
+            </div>
+            <div class="micro-demo">
+              <div class="micro-pills" id="desktop-demo-btns">
+                <button type="button" class="mpill active" data-dact="windows">枚举窗口</button>
+                <button type="button" class="mpill" data-dact="screenshot">原生 PNG 截屏</button>
+                <button type="button" class="mpill" data-dact="input">键鼠与切窗</button>
+                <button type="button" class="mpill" data-dact="guard">高危护栏拦截</button>
+              </div>
+              <div class="micro-result status-ok" id="desktop-demo-result">
+                <strong>✓ desktop_list_windows() · 枚举到 6 个可见桌面窗口</strong>
+                <span>[{"hwnd": 196842, "title": "Meta-Agent 本地调度台", "width": 1280, "height": 800, "active": true}, …]</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 5: QUICK START & DELIVERY ================= -->
+    <section id="start" class="section start-section">
+      <div class="section-head">
+        <div class="release-pill">
+          <span class="live-dot"></span>
+          <span>Windows 原生桌面端 · Python 标准库 + WebView2 · 可离线回归验证</span>
+        </div>
+        <h2 class="section-title">即刻在本地启动你的全模型多智能体指挥台。</h2>
+        <p class="section-lead">零云端代理、不锁定厂商：开箱直连 Codex、Claude、Antigravity 与 DeepSeek，更支持按统一接口融入市面上任意云端、开源与本地大模型。</p>
+      </div>
+
+      <div class="start-card">
+        <div class="start-tabs" role="tablist" aria-label="选择启动方式">
+          <button type="button" class="start-tab active" data-start="exe">
+            <span class="tab-dot"></span>
+            <span>独立版 MetaAgent.exe</span>
+          </button>
+          <button type="button" class="start-tab" data-start="source">
+            <span class="tab-dot"></span>
+            <span>源码运行 / 二次开发</span>
+          </button>
+          <button type="button" class="start-tab" data-start="cli">
+            <span class="tab-dot"></span>
+            <span>自定义 CLI 与验证</span>
+          </button>
+        </div>
+
+        <div class="start-panel" id="start-panel">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="trust-bar">
+          <span>🔒 仅绑定 <code>127.0.0.1</code> 回环</span>
+          <span>♻️ 复用官方 CLI 原生认证</span>
+          <span>📦 增量备份一键撤回</span>
+          <span>🧩 支持 MCP HTTP / STDIO</span>
+        </div>
+      </div>
+
+      <!-- Giant Subtle Architectural Watermark -->
+      <div class="big-watermark" aria-hidden="true">ORCHESTRATE EVERY AGENT</div>
+    </section>
+  </main>
+
+  <!-- Centered Glass Pill Footer -->
+  <footer class="site-footer">
+    <div class="footer-pill">
+      <div class="footer-brand">
+        <img src="assets/brand-mark.svg" alt="Meta-Agent" width="18" height="18" />
+        <span>Meta-Agent 本地多智能体调度台</span>
+      </div>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span class="footer-note">支持星穹光学 / 赛博脉冲 / 玄墨国风三套实时主题</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span class="footer-license">模型标识源自 LobeHub Icons (MIT)</span>
+    </div>
+  </footer>
+
+  <!-- Lightweight Toast for Interactive Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
