@@ -1221,8 +1221,8 @@
      ------------------------------------------------------------------------ */
   const START_TABS = {
     exe: {
-      title: "一键下载安装：Windows 原生桌面版（v0.6.0）",
-      desc: "内置 Python 运行时与系统 WebView2 无边框窗口，集成 17 套主流模型预设、无限自定义 Agent、Claude 风格 Context 监控压缩、额度下次恢复倒计时与受控 Windows 电脑操控，默认仅监听 http://127.0.0.1:8765。",
+      title: "一键下载安装：Windows 原生桌面版（v0.6.1）",
+      desc: "内置 Python 运行时与系统 WebView2 无边框窗口，全新 34px Antigravity 级紧凑顶栏与双态还原按钮，集成 17 套主流模型预设、无限自定义 Agent、Claude 风格 Context 监控压缩、额度下次恢复倒计时与受控 Windows 电脑操控，默认仅监听 http://127.0.0.1:8765。",
       downloads: [
         { label: "下载安装向导 Setup.exe（推荐）", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe", primary: true },
         { label: "下载免安装版 MetaAgent.exe", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/MetaAgent.exe", primary: false },
