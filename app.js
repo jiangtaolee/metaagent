@@ -1221,12 +1221,17 @@
      ------------------------------------------------------------------------ */
   const START_TABS = {
     exe: {
-      title: "双击即用：Windows 独立交付版 MetaAgent.exe",
-      desc: "内置 Python 运行时，经系统自带 WebView2 打开无边框桌面窗口，默认监听 http://127.0.0.1:8765。保留在项目根目录自动延续 data/jobs.sqlite3 与 tools/agy.exe；复制到其他目录则自动在 %LOCALAPPDATA%/MetaAgent 保存记录。",
+      title: "一键下载安装：Windows 原生桌面版（v0.6.0）",
+      desc: "内置 Python 运行时与系统 WebView2 无边框窗口，集成 17 套主流模型预设、无限自定义 Agent、Claude 风格 Context 监控压缩、额度下次恢复倒计时与受控 Windows 电脑操控，默认仅监听 http://127.0.0.1:8765。",
+      downloads: [
+        { label: "下载安装向导 Setup.exe（推荐）", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe", primary: true },
+        { label: "下载免安装版 MetaAgent.exe", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/MetaAgent.exe", primary: false },
+        { label: "查看云端 Release 说明", href: "https://github.com/jiangtaolee/metaagent/releases/latest", primary: false }
+      ],
       cmd: "MetaAgent.exe",
       notes: [
-        ["可选路径安装器 Setup.exe", "使用系统 .NET Framework 编译，仅嵌入新版 EXE 与说明并创建空 data/，不覆盖已有数据"],
-        ["优雅退出保护", "关闭窗口时若仍有任务运行，后台会等待当前任务妥善收尾后再安全退出"]
+        ["可选路径安装器 Setup.exe", "内置官方棱镜 M Logo 星空向导，仅嵌入新版 EXE 与说明并创建空 data/，不覆盖已有文件或数据"],
+        ["优雅退出与数据隔离", "保留在项目目录自动沿用 data/jobs.sqlite3；复制到任意位置则自动存入 %LOCALAPPDATA%/MetaAgent"]
       ]
     },
     source: {
@@ -1261,9 +1266,19 @@
       ? `<div class="cmd-box"><span>${escapeHtml(d.secondCmd)}</span><button type="button" class="copy-btn" data-copy="${escapeAttr(d.secondCmd)}">复制命令</button></div>`
       : "";
 
+    const dlHtml = d.downloads
+      ? `<div class="dl-btn-row">${d.downloads
+          .map(
+            (btn) =>
+              `<a class="${btn.primary ? "dl-btn dl-btn-primary" : "dl-btn"}" href="${escapeAttr(btn.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(btn.label)}</a>`
+          )
+          .join("")}</div>`
+      : "";
+
     startPanel.innerHTML = `
       <h3>${escapeHtml(d.title)}</h3>
       <p>${escapeHtml(d.desc)}</p>
+      ${dlHtml}
       <div class="cmd-box">
         <span>${escapeHtml(d.cmd)}</span>
         <button type="button" class="copy-btn" data-copy="${escapeAttr(d.cmd)}">复制命令</button>
