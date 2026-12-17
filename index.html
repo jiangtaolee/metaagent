@@ -7,11 +7,13 @@
   <meta name="description" content="Meta-Agent 是面向 Windows 的开放式本地多智能体调度台：内置 Codex、Claude、Antigravity、DeepSeek 深度适配，并支持将市面上任意主流、开源与本地大模型融入同一工作台，完成规划、沙箱开发、跨模型独立复审与 /goal 无人值守交付。" />
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js"></script>
 </head>
 <body>
   <!-- Dynamic Theme-Adaptive Ambient Canvas (30fps capped, pauses when hidden, respects reduced-motion) -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="theme-atmosphere" aria-hidden="true"></div>
+  <div class="flow-glow" id="flow-glow" aria-hidden="true"></div>
   <div class="theme-grid-overlay" aria-hidden="true"></div>
 
   <!-- Floating Glass Capsule Navbar -->
@@ -24,6 +26,7 @@
 
       <div class="nav-links" role="navigation">
         <a href="#hub" class="nav-link" data-section="hub">调度中枢</a>
+        <a href="#journey" class="nav-link" data-section="journey">任务旅程</a>
         <a href="#architecture" class="nav-link" data-section="architecture">五层架构</a>
         <a href="#playground" class="nav-link" data-section="playground">能力实验</a>
         <a href="#start" class="nav-link" data-section="start">快速上手</a>
@@ -37,15 +40,17 @@
           <span class="theme-dot theme-dot-optical"></span>
           <span>星穹</span>
         </button>
-        <button type="button" class="theme-btn" data-theme-target="cyber" title="赛博脉冲 · 霓虹全息网格 HUD">
-          <span class="theme-dot theme-dot-cyber"></span>
-          <span>赛博</span>
+        <button type="button" class="theme-btn" data-theme-target="hacker" title="黑客代码 · 终端荧光与代码雨">
+          <span class="theme-dot theme-dot-hacker"></span>
+          <span>黑客</span>
         </button>
-        <button type="button" class="theme-btn" data-theme-target="guofeng" title="玄墨国风 · 现代新中式宣墨鎏金">
-          <span class="theme-dot theme-dot-guofeng"></span>
-          <span>玄墨</span>
+        <button type="button" class="theme-btn" data-theme-target="dopamine" title="多巴胺 · 高饱和糖果色">
+          <span class="theme-dot theme-dot-dopamine"></span>
+          <span>多巴胺</span>
         </button>
       </div>
+
+      <button type="button" class="lang-btn" id="lang-btn" translate="no" lang="en" title="Switch to English" aria-label="Switch to English">EN</button>
 
       <a href="#start" class="nav-cta">
         <span>本地部署</span>
@@ -61,7 +66,6 @@
         <div class="hero-eyebrow" id="hero-eyebrow">
           <span class="eyebrow-dot"></span>
           <span class="eyebrow-text">OPEN MULTI-AGENT ORCHESTRATOR · ANY MODEL · WINDOWS NATIVE</span>
-          <span class="guofeng-seal" aria-hidden="true">御</span>
         </div>
 
         <div class="hero-logo-lockup">
@@ -71,15 +75,11 @@
 
         <p class="hero-tagline" id="hero-tagline">万模兼容，一屏统御。原生直连，本地闭环。</p>
         <p class="hero-subtitle">
-          内置 <strong>Codex</strong>、<strong>Claude</strong>、<strong>Antigravity</strong>、<strong>DeepSeek</strong> 旗舰直连与 <strong>17 套主流模型预设</strong>（含 Grok、Kimi、Qwen、GLM、Gemini、MiniMax、Ollama），在同一座本地调度台完成总管规划、跨模型独立复审、副本沙箱、<strong>Windows 电脑桌面控制</strong>与 <code>/goal</code> 无人值守。
+          交代一个目标，Codex、Claude、Antigravity、DeepSeek 会自己分工、互相审核、接力做完。<br />调度、记录和备份都留在你的电脑上。
         </p>
-
-        <!-- Quick Aesthetic Switch Hint -->
-        <div class="hero-style-bar" aria-label="风格切换预览">
-          <span class="style-bar-label">美学皮肤</span>
-          <button type="button" class="style-chip active" data-theme-target="optical">星穹光学 Optical</button>
-          <button type="button" class="style-chip" data-theme-target="cyber">赛博脉冲 Cyber</button>
-          <button type="button" class="style-chip" data-theme-target="guofeng">玄墨丹青 Guofeng</button>
+        <div class="hero-actions">
+          <a class="dl-btn dl-btn-primary" href="https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe">下载 Windows 版</a>
+          <a class="dl-btn" href="#journey">看它怎么完成一个任务</a>
         </div>
       </div>
 
@@ -276,7 +276,7 @@
     <!-- ================= SECTION 2: MULTI-AGENT HUB ================= -->
     <section id="hub" class="section hub-section">
       <div class="section-head">
-        <p class="section-kicker">CODEX · CLAUDE · ANTIGRAVITY · DEEPSEEK · GEMINI · KIMI · QWEN · OLLAMA · ANY MODEL</p>
+        <p class="section-kicker">ONE CORE · A GALAXY OF MODELS</p>
         <h2 class="display-title">
           <span class="grad-primary">万模兼容</span>
           <span class="title-plus" aria-hidden="true">+</span>
@@ -294,195 +294,33 @@
         </button>
       </div>
 
-      <!-- Concentric Orbital Reactor + 5 Optical Nodes (4 Built-in + Open Ecosystem) -->
-      <div class="hub-reactor" id="hub-reactor">
-        <div class="orbital-rings" aria-hidden="true">
-          <div class="ring ring-1"></div>
-          <div class="ring ring-2"></div>
-          <div class="ring ring-3"></div>
-        </div>
-
-        <div class="reactor-core" id="reactor-core" title="点击触发跨模型自动接棒">
+      <!-- Model Galaxy: stars are generated from MODELS in app.js -->
+      <div class="galaxy" id="galaxy">
+        <canvas class="galaxy-canvas" id="galaxy-canvas" aria-hidden="true"></canvas>
+        <button type="button" class="reactor-core" id="reactor-core" aria-label="模拟额度耗尽，触发跨模型自动接棒" title="点击触发跨模型自动接棒">
           <span class="core-conic-halo" aria-hidden="true"></span>
-          <img src="assets/brand-mark.svg" alt="Meta-Agent Core" width="44" height="44" />
+          <img src="assets/brand-mark.svg" alt="" width="52" height="52" draggable="false" />
           <span class="core-ring-wave" aria-hidden="true"></span>
           <span class="core-ring-wave wave-2" aria-hidden="true"></span>
-        </div>
+        </button>
+        <div class="galaxy-stars" id="galaxy-stars" role="group" aria-label="模型星图，用方向键切换模型"></div>
+      </div>
 
-        <!-- SVG Optical Fiber Beams + Animated Energy Pulses connecting core to all 5 nodes -->
-        <svg class="hub-beams" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="beam-grad-codex" x1="50%" y1="0%" x2="10%" y2="100%">
-              <stop offset="0%" stop-color="#7a74f2" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#7a74f2" stop-opacity="0.2" />
-            </linearGradient>
-            <linearGradient id="beam-grad-claude" x1="50%" y1="0%" x2="30%" y2="100%">
-              <stop offset="0%" stop-color="#d97757" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#d97757" stop-opacity="0.2" />
-            </linearGradient>
-            <linearGradient id="beam-grad-antigravity" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stop-color="#2f9e62" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#2f9e62" stop-opacity="0.2" />
-            </linearGradient>
-            <linearGradient id="beam-grad-deepseek" x1="50%" y1="0%" x2="70%" y2="100%">
-              <stop offset="0%" stop-color="#4d6bfe" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#4d6bfe" stop-opacity="0.2" />
-            </linearGradient>
-            <linearGradient id="beam-grad-open" x1="50%" y1="0%" x2="90%" y2="100%">
-              <stop offset="0%" stop-color="#f5b855" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25" />
-            </linearGradient>
-          </defs>
-          <path class="beam-path active" data-beam="codex" d="M 500 8 C 500 92, 100 72, 100 176" stroke="url(#beam-grad-codex)" />
-          <path class="beam-path" data-beam="claude" d="M 500 8 C 500 92, 300 80, 300 176" stroke="url(#beam-grad-claude)" />
-          <path class="beam-path" data-beam="antigravity" d="M 500 8 L 500 176" stroke="url(#beam-grad-antigravity)" />
-          <path class="beam-path" data-beam="deepseek" d="M 500 8 C 500 92, 700 80, 700 176" stroke="url(#beam-grad-deepseek)" />
-          <path class="beam-path" data-beam="open" d="M 500 8 C 500 92, 900 72, 900 176" stroke="url(#beam-grad-open)" />
+      <div class="galaxy-legend" role="group" aria-label="按接入方式点亮星座">
+        <button type="button" class="legend-btn" data-tier="cli" aria-pressed="false">旗舰直连</button>
+        <button type="button" class="legend-btn" data-tier="preset" aria-pressed="false">内置接口预设</button>
+        <button type="button" class="legend-btn" data-tier="compat" aria-pressed="false">兼容接口接入</button>
+      </div>
 
-          <!-- Streaming Light Pulses along Active Fiber -->
-          <path class="beam-pulse active" data-beam-pulse="codex" d="M 500 8 C 500 92, 100 72, 100 176" stroke="#c8c4ff" />
-          <path class="beam-pulse" data-beam-pulse="claude" d="M 500 8 C 500 92, 300 80, 300 176" stroke="#ffbe9e" />
-          <path class="beam-pulse" data-beam-pulse="antigravity" d="M 500 8 L 500 176" stroke="#85f0b8" />
-          <path class="beam-pulse" data-beam-pulse="deepseek" d="M 500 8 C 500 92, 700 80, 700 176" stroke="#9ec0ff" />
-          <path class="beam-pulse" data-beam-pulse="open" d="M 500 8 C 500 92, 900 72, 900 176" stroke="#ffe5a3" />
-        </svg>
-
-        <!-- 5 Agent Selector Nodes: 4 Flagship Built-ins + Open Model Ecosystem -->
-        <div class="agent-nodes agent-nodes-5" role="tablist" aria-label="选择模型节点查看接入能力">
-          <button type="button" class="agent-node active" data-agent="codex" style="--agent-c: var(--agent-codex)">
-            <div class="agent-icon-box">
-              <img src="assets/logos/codex.svg" alt="Codex" width="30" height="30" />
-            </div>
-            <span class="agent-name">Codex</span>
-            <span class="agent-role-badge">内置旗舰 · 默认总管</span>
-          </button>
-
-          <button type="button" class="agent-node" data-agent="claude" style="--agent-c: var(--agent-claude)">
-            <div class="agent-icon-box">
-              <img src="assets/logos/claude.svg" alt="Claude" width="30" height="30" />
-            </div>
-            <span class="agent-name">Claude</span>
-            <span class="agent-role-badge">内置旗舰 · 常驻会话</span>
-          </button>
-
-          <button type="button" class="agent-node" data-agent="antigravity" style="--agent-c: var(--agent-antigravity)">
-            <div class="agent-icon-box">
-              <img src="assets/logos/antigravity.svg" alt="Antigravity" width="30" height="30" />
-            </div>
-            <span class="agent-name">Antigravity</span>
-            <span class="agent-role-badge">内置旗舰 · 视觉审核</span>
-          </button>
-
-          <button type="button" class="agent-node" data-agent="deepseek" style="--agent-c: var(--agent-deepseek)">
-            <div class="agent-icon-box">
-              <img src="assets/logos/deepseek.svg" alt="DeepSeek" width="30" height="30" />
-            </div>
-            <span class="agent-name">DeepSeek</span>
-            <span class="agent-role-badge">内置旗舰 · 沙箱推理</span>
-          </button>
-
-          <button type="button" class="agent-node agent-node-open" data-agent="open" style="--agent-c: var(--accent-2)">
-            <div class="agent-icon-box agent-icon-open" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="open-eco-grad" x1="2" y1="6" x2="30" y2="26" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f5d7a1" />
-                    <stop offset="50%" stop-color="#6ea8fe" />
-                    <stop offset="100%" stop-color="#4cc88e" />
-                  </linearGradient>
-                </defs>
-                <path d="M11.2 11.2C8.1 11.2 5.6 13.35 5.6 16C5.6 18.65 8.1 20.8 11.2 20.8C14.1 20.8 15.8 18.1 16.9 16C18 13.9 19.7 11.2 22.6 11.2C25.5 11.2 27.6 13.35 27.6 16C27.6 18.65 25.5 20.8 22.6 20.8C19.7 20.8 18 18.1 16.9 16C15.8 13.9 14.1 11.2 11.2 11.2Z" stroke="url(#open-eco-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="16" cy="5.5" r="1.8" fill="#f5d7a1"/>
-                <circle cx="16" cy="26.5" r="1.8" fill="#6ea8fe"/>
-              </svg>
-            </div>
-            <span class="agent-name">万模接入</span>
-            <span class="agent-role-badge">开放扩展 · 全生态</span>
-          </button>
-        </div>
-
-        <!-- Open Market Model Ecosystem Interactive Selector Strip with Miniature Brand Icons -->
-        <div class="ecosystem-ribbon" id="ecosystem-ribbon" aria-label="市面上可融入的模型与工具生态">
-          <span class="eco-label">开放生态兼容：</span>
-          <button type="button" class="eco-pill" data-eco="gemini">
-            <img src="assets/logos/gemini.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>Gemini</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="kimi">
-            <img src="assets/logos/kimi.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>Kimi</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="qwen">
-            <img src="assets/logos/qwen.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>Qwen 通义</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="glm">
-            <img src="assets/logos/glm.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>GLM 智谱</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="grok">
-            <img src="assets/logos/grok.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>Grok / xAI</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="minimax">
-            <img src="assets/logos/minimax.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>MiniMax</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="ollama">
-            <img src="assets/logos/ollama.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>Ollama 本地</span>
-          </button>
-          <button type="button" class="eco-pill" data-eco="custom">
-            <img src="assets/logos/custom.svg" alt="" class="eco-icon" width="15" height="15" />
-            <span>LM Studio / 任意兼容 API</span>
-          </button>
-        </div>
-
-        <!-- Silky Infinite Floating Model Marquee -->
-        <div class="eco-marquee" aria-hidden="true">
-          <div class="eco-marquee-track">
-            <span class="mq-item"><img src="assets/logos/codex.svg" alt="" width="14" height="14" />Codex</span>
-            <span class="mq-item"><img src="assets/logos/claude.svg" alt="" width="14" height="14" />Claude</span>
-            <span class="mq-item"><img src="assets/logos/antigravity.svg" alt="" width="14" height="14" />Antigravity</span>
-            <span class="mq-item"><img src="assets/logos/deepseek.svg" alt="" width="14" height="14" />DeepSeek</span>
-            <span class="mq-item"><img src="assets/logos/gemini.svg" alt="" width="14" height="14" />Gemini</span>
-            <span class="mq-item"><img src="assets/logos/grok.svg" alt="" width="14" height="14" />Grok</span>
-            <span class="mq-item"><img src="assets/logos/kimi.svg" alt="" width="14" height="14" />Kimi</span>
-            <span class="mq-item"><img src="assets/logos/qwen.svg" alt="" width="14" height="14" />Qwen</span>
-            <span class="mq-item"><img src="assets/logos/glm.svg" alt="" width="14" height="14" />GLM</span>
-            <span class="mq-item"><img src="assets/logos/minimax.svg" alt="" width="14" height="14" />MiniMax</span>
-            <span class="mq-item"><img src="assets/logos/ollama.svg" alt="" width="14" height="14" />Ollama</span>
-            <span class="mq-item"><img src="assets/logos/custom.svg" alt="" width="14" height="14" />OpenAI-Compatible</span>
-            <!-- Duplicate track for seamless loop -->
-            <span class="mq-item"><img src="assets/logos/codex.svg" alt="" width="14" height="14" />Codex</span>
-            <span class="mq-item"><img src="assets/logos/claude.svg" alt="" width="14" height="14" />Claude</span>
-            <span class="mq-item"><img src="assets/logos/antigravity.svg" alt="" width="14" height="14" />Antigravity</span>
-            <span class="mq-item"><img src="assets/logos/deepseek.svg" alt="" width="14" height="14" />DeepSeek</span>
-            <span class="mq-item"><img src="assets/logos/gemini.svg" alt="" width="14" height="14" />Gemini</span>
-            <span class="mq-item"><img src="assets/logos/grok.svg" alt="" width="14" height="14" />Grok</span>
-            <span class="mq-item"><img src="assets/logos/kimi.svg" alt="" width="14" height="14" />Kimi</span>
-            <span class="mq-item"><img src="assets/logos/qwen.svg" alt="" width="14" height="14" />Qwen</span>
-            <span class="mq-item"><img src="assets/logos/glm.svg" alt="" width="14" height="14" />GLM</span>
-            <span class="mq-item"><img src="assets/logos/minimax.svg" alt="" width="14" height="14" />MiniMax</span>
-            <span class="mq-item"><img src="assets/logos/ollama.svg" alt="" width="14" height="14" />Ollama</span>
-            <span class="mq-item"><img src="assets/logos/custom.svg" alt="" width="14" height="14" />OpenAI-Compatible</span>
-          </div>
-        </div>
-
-        <!-- Live CLI & Handover Status Readout -->
-        <div class="agent-readout" id="agent-readout">
+      <div class="agent-readout" id="agent-readout" aria-live="polite">
+        <img class="readout-logo" id="readout-logo" src="assets/logos/codex.svg" alt="" width="40" height="40" />
+        <div class="readout-body">
           <div class="readout-line">
-            <span class="readout-caret" id="readout-caret">›</span>
+            <strong class="readout-name" id="readout-name">Codex</strong>
             <code class="readout-cmd" id="readout-cmd">codex</code>
-            <span class="readout-sep">—</span>
-            <span class="readout-desc" id="readout-desc">默认总管规划、跨模型派单与内置出图；按会话编号续接，CLI 沙箱约束写入范围</span>
-            <span class="readout-cursor" aria-hidden="true"></span>
           </div>
-          <div class="readout-meta" id="readout-meta">
-            <span>接入方式：<strong>官方 CLI 原生直连</strong></span>
-            <span>调度定位：<strong>默认总管 · 可与全网模型交叉互审</strong></span>
-            <span>审核铁律：<strong>生产者绝不自审</strong></span>
-          </div>
+          <p class="readout-desc" id="readout-desc"></p>
+          <div class="readout-meta" id="readout-meta"></div>
         </div>
       </div>
 
@@ -504,6 +342,133 @@
           <div class="metric-value">10<span class="metric-unit"> 轮 / 8h</span></div>
           <div class="metric-label">/goal 无人值守自驱闭环</div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: ONE TASK'S JOURNEY (scroll-driven) ================= -->
+    <section id="journey" class="journey" aria-label="一个任务的旅程">
+      <div class="journey-sticky">
+
+        <article class="j-step" style="--j-c: var(--accent)">
+          <div class="j-copy">
+            <h2>说一句话，<br />事情就开始了。</h2>
+            <p>写下目标，再为这个任务选一档权限。默认只读，上一次给过的权限不会沿用到下一次。</p>
+          </div>
+          <div class="j-scene">
+            <div class="j-prompt">
+              <span class="j-prompt-text">给登录页加上短信验证码，并补齐测试</span>
+            </div>
+            <div class="j-tiers">
+              <span class="j-in" style="--at: 0.5">只读</span>
+              <span class="j-in" style="--at: 0.56">允许执行</span>
+              <span class="j-in j-tier-on" style="--at: 0.62">自动审核</span>
+              <span class="j-in" style="--at: 0.68">最高权限</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="j-step" style="--j-c: var(--agent-codex)">
+          <div class="j-copy">
+            <h2>总管拆解，<br />各司其职。</h2>
+            <p>总管先只读项目，再把目标拆成有先后依赖的步骤，交给合适的模型去做。</p>
+          </div>
+          <div class="j-scene j-tree">
+            <svg viewBox="0 0 600 440" aria-hidden="true">
+              <path pathLength="1" style="--at: 0.1" d="M300 66 C300 140 100 120 100 188" />
+              <path pathLength="1" style="--at: 0.16" d="M300 66 V188" />
+              <path pathLength="1" style="--at: 0.22" d="M300 66 C300 140 500 120 500 188" />
+              <path pathLength="1" style="--at: 0.5" d="M100 252 C100 330 300 300 300 372" />
+              <path pathLength="1" style="--at: 0.56" d="M300 252 V372" />
+              <path pathLength="1" style="--at: 0.62" d="M500 252 C500 330 300 300 300 372" />
+            </svg>
+            <div class="j-node j-in" style="--at: 0; left: 50%; top: 8%"><img src="assets/logos/codex.svg" alt="" /><b>Codex</b><span>总管规划</span></div>
+            <div class="j-node j-in" style="--at: 0.28; left: 16.67%; top: 50%"><img src="assets/logos/claude.svg" alt="" /><b>Claude</b><span>写后端接口</span></div>
+            <div class="j-node j-in" style="--at: 0.34; left: 50%; top: 50%"><img src="assets/logos/codex.svg" alt="" /><b>Codex</b><span>写登录页面</span></div>
+            <div class="j-node j-in" style="--at: 0.4; left: 83.33%; top: 50%"><img src="assets/logos/deepseek.svg" alt="" /><b>DeepSeek</b><span>补齐测试</span></div>
+            <div class="j-node j-in" style="--at: 0.74; left: 50%; top: 92%"><img src="assets/logos/antigravity.svg" alt="" /><b>Antigravity</b><span>独立审核</span></div>
+          </div>
+        </article>
+
+        <article class="j-step" style="--j-c: var(--agent-claude)">
+          <div class="j-copy">
+            <h2>额度用完，<br />换个模型接着做。</h2>
+            <p>一个模型停下，下一个带着它的操作记录接手，从中断的地方继续，做完的部分不会重来。</p>
+          </div>
+          <div class="j-scene j-relay">
+            <div class="j-runner j-runner-from">
+              <img src="assets/logos/codex.svg" alt="" />
+              <div><b>Codex</b><span class="j-bar"><i></i></span></div>
+              <em class="j-in" style="--at: 0.36">额度用完</em>
+            </div>
+            <div class="j-baton" aria-hidden="true"><span>操作记录</span></div>
+            <div class="j-runner j-runner-to">
+              <img src="assets/logos/claude.svg" alt="" />
+              <div><b>Claude</b><span class="j-bar"><i></i></span></div>
+              <em class="j-in" style="--at: 0.62">继续执行</em>
+            </div>
+          </div>
+        </article>
+
+        <article class="j-step" style="--j-c: var(--agent-antigravity)">
+          <div class="j-copy">
+            <h2>写的人，<br />不能审自己。</h2>
+            <p>审核永远交给另一个模型。返工只改被指出的那几行，其余内容逐字保留。</p>
+          </div>
+          <div class="j-scene j-review">
+            <pre><code><span>def send_code(phone):</span>
+<span>    code = new_code()</span>
+<span class="j-del">    cache.set(phone, code)</span>
+<span class="j-add">    cache.set(phone, code, ttl=300)</span>
+<span>    sms.send(phone, code)</span>
+<span>    return True</span></code></pre>
+            <div class="j-comment j-in" style="--at: 0.24">
+              <img src="assets/logos/antigravity.svg" alt="" />
+              <p><b>Antigravity 审核未通过</b>验证码没有过期时间，需要设置有效期。</p>
+            </div>
+            <div class="j-comment j-comment-ok j-in" style="--at: 0.78">
+              <img src="assets/logos/claude.svg" alt="" />
+              <p><b>Claude 已返工</b>只改 1 行，其余 5 行保持原样。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="j-step" style="--j-c: var(--danger)">
+          <div class="j-copy">
+            <h2>碰到红线，<br />停下来问你。</h2>
+            <p>付费接口、对外发布、改凭据、回滚代码，这些决定始终留给你。其余工作会先做完。</p>
+          </div>
+          <div class="j-scene j-gate">
+            <div class="j-action j-in" style="--at: 0.04"><span>修改 login.py</span><em>自动放行</em></div>
+            <div class="j-action j-in" style="--at: 0.2"><span>运行 18 项测试</span><em>自动放行</em></div>
+            <div class="j-redline" aria-hidden="true"></div>
+            <div class="j-action j-action-stop j-in" style="--at: 0.58"><span>调用付费短信接口</span><em>等你确认</em></div>
+          </div>
+        </article>
+
+        <article class="j-step" style="--j-c: var(--ok)">
+          <div class="j-copy">
+            <h2>交付清楚，<br />随时能撤回。</h2>
+            <p>每次运行前先备份项目。改了哪些文件一目了然，不满意就一键撤回。</p>
+          </div>
+          <div class="j-scene j-done">
+            <div class="j-file j-in" style="--at: 0.05"><span>login.py</span><em>+46 −8</em></div>
+            <div class="j-file j-in" style="--at: 0.16"><span>login.html</span><em>+31 −4</em></div>
+            <div class="j-file j-in" style="--at: 0.27"><span>test_login.py</span><em>+72</em></div>
+            <div class="j-finish j-in" style="--at: 0.5">
+              <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1" /><path d="M15 27 L23 35 L38 18" pathLength="1" /></svg>
+              <p><b>任务完成</b>3 个文件已改动，原版本已备份。</p>
+            </div>
+          </div>
+        </article>
+
+        <nav class="j-rail" id="j-rail" aria-label="任务旅程步骤">
+          <button type="button"><i></i><span>下达</span></button>
+          <button type="button"><i></i><span>拆解</span></button>
+          <button type="button"><i></i><span>接棒</span></button>
+          <button type="button"><i></i><span>互审</span></button>
+          <button type="button"><i></i><span>红线</span></button>
+          <button type="button"><i></i><span>交付</span></button>
+        </nav>
       </div>
     </section>
 
@@ -633,7 +598,7 @@
       <div class="section-head">
         <p class="section-kicker">INTERACTIVE CAPABILITY LAB</p>
         <h2 class="section-title">安全与克制，藏在每一处细节里。</h2>
-        <p class="section-lead">于无声处，见真功夫。下面 8 项核心机制全部可点击试玩，直观体验 Meta-Agent 的真实工程边界。</p>
+        <p class="section-lead">下面 9 项机制都可以直接点开试，看看它在什么时候放行，什么时候停下。</p>
       </div>
 
       <!-- Category Filters -->
@@ -880,7 +845,7 @@
           <span class="live-dot"></span>
           <span>Windows 原生桌面端 · Python 标准库 + WebView2 · 可离线回归验证</span>
         </div>
-        <h2 class="section-title">即刻在本地启动你的全模型多智能体指挥台。</h2>
+        <h2 class="section-title">把指挥台装进你的电脑。</h2>
         <p class="section-lead">零云端代理、不锁定厂商：开箱直连 Codex、Claude、Antigravity 与 DeepSeek，更支持按统一接口融入市面上任意云端、开源与本地大模型。</p>
       </div>
 
@@ -905,10 +870,10 @@
         </div>
 
         <div class="trust-bar">
-          <span>🔒 仅绑定 <code>127.0.0.1</code> 回环</span>
-          <span>♻️ 复用官方 CLI 原生认证</span>
-          <span>📦 增量备份一键撤回</span>
-          <span>🧩 支持 MCP HTTP / STDIO</span>
+          <span>仅绑定 <code>127.0.0.1</code> 回环</span>
+          <span>复用官方 CLI 原生认证</span>
+          <span>增量备份一键撤回</span>
+          <span>支持 MCP HTTP / STDIO</span>
         </div>
       </div>
 
@@ -925,9 +890,13 @@
         <span>Meta-Agent 本地多智能体调度台</span>
       </div>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <span class="footer-note">支持星穹光学 / 赛博脉冲 / 玄墨国风三套实时主题</span>
+      <span class="footer-note">星穹 / 黑客 / 多巴胺三套主题</span>
       <span class="footer-sep" aria-hidden="true">·</span>
       <span class="footer-license">模型标识源自 LobeHub Icons (MIT)</span>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 jiangtaolee。保留所有权利。未经书面许可，不得复制、修改或再发布本网站及 Meta-Agent 的内容与代码。</p>
+      <p>第三方产品名称、标识与商标归各自所有者所有，仅用于说明兼容的模型与工具，不代表存在合作、赞助或背书关系。</p>
     </div>
   </footer>
 
@@ -935,5 +904,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
+  <!-- Cloudflare Web Analytics: *.pages.dev uses Cloudflare Pages auto-injection; GitHub Pages & custom domains use the jiangtaolee.github.io beacon -->
+  <script>
+    if (!/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/i.test(location.hostname)) {
+      var cfBeacon = document.createElement("script");
+      cfBeacon.defer = true;
+      cfBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      cfBeacon.setAttribute("data-cf-beacon", '{"token": "409836e0af374af0817e0dd6b6246097"}');
+      document.head.appendChild(cfBeacon);
+    }
+  </script>
 </body>
 </html>

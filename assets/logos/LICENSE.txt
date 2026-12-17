@@ -1,5 +1,8 @@
-Model marks from LobeHub Icons 1.107.0 (https://github.com/lobehub/lobe-icons), unmodified.
-Files: codex.svg, claude.svg, deepseek.svg, antigravity.svg
+Model marks from LobeHub Icons 1.107.0 (https://github.com/lobehub/lobe-icons).
+Unmodified: codex.svg, claude.svg, deepseek.svg, antigravity.svg
+From @lobehub/icons-static-svg 1.107.0, with "currentColor" set to #f4f7fb for dark backgrounds:
+doubao.svg, gemini.svg, gemma.svg, glm.svg, grok.svg, groq.svg, huggingface.svg, hunyuan.svg, internlm.svg, kimi.svg, llama.svg, lmstudio.svg, longcat.svg, mimo.svg, minimax.svg, mistral.svg, nemotron.svg, ollama.svg, openrouter.svg, qwen.svg, siliconflow.svg, spark.svg, stepfun.svg, vllm.svg, wenxin.svg
+custom.svg is an original glyph of this project, not a brand mark.
 The marks are trademarks of their owners and are shown only to identify the agent in use.
 
 MIT License
