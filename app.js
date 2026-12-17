@@ -1629,8 +1629,8 @@
      ------------------------------------------------------------------------ */
   const START_TABS = {
     exe: {
-      title: "一键下载安装：Windows 原生桌面版（v0.7.0 · 旗舰大版本）",
-      desc: "全面对标 Claude Code & Antigravity：新增 9 模块「Agent 能力中心」（并行派子任务、多智能体 Swarm 协作室、Chrome CDP 浏览器代理、实时桌面画布操控、/rewind 检查点回滚与可视化 Git 审查、手机扫码远程控制、DSH 分布式 SSH & 联网搜索、定时调度、权限规则矩阵与预算告警）、多模态截图粘贴 + @文件 提及 + 语音交互，以及「多巴胺糖果 / 多巴胺霓虹」主题与泡泡特效，默认仅监听 http://127.0.0.1:8765。",
+      title: "一键下载安装：Windows 原生桌面版（v0.7.1 · 旗舰优化版）",
+      desc: "全面对标 Claude Code & Antigravity：9 模块「Agent 能力中心」、前后台双模 Windows 电脑操控（PrintWindow + PostMessage 后台静默接管 / 平滑前台控制 + 高分屏 DPI 校准）、全对话界面 Context 精准统计、顶部路径面包屑一键回退、全 CLI/API 模型操控桥接、多模态粘贴与 @文件 提及、语音交互及「多巴胺糖果 / 霓虹」双主题，默认仅监听 http://127.0.0.1:8765。",
       downloads: [
         { label: "下载安装向导 Setup.exe（推荐）", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe", primary: true },
         { label: "下载免安装版 MetaAgent.exe", href: "https://github.com/jiangtaolee/metaagent/releases/latest/download/MetaAgent.exe", primary: false },
