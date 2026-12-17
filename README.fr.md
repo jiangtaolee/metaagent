@@ -37,7 +37,43 @@
   <a href="https://metaagent-app.pages.dev"><strong>🌐 Site officiel</strong></a>
 </p>
 
+<br />
+
+<img src="assets/showcase/hero-banner-en.png" alt="Meta-Agent Showcase" width="100%" />
+
 </div>
+
+---
+
+## Aperçu de l'interface
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/showcase/workbench-en.png" alt="Workbench" width="100%" /><br />
+      <strong>Poste natif Windows (Anglais par défaut · Interface 6 langues)</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/showcase/agent-hub.png" alt="Agent Hub" width="100%" /><br />
+      <strong>Centre Agent 9 modules (Sous-agents · Contrôle PC · Git · Distant)</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/showcase/browser-pane.png" alt="Built-in Browser" width="100%" /><br />
+      <strong>Navigateur intégré (Relais IA · Capture vers le chat)</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/showcase/feedback-danmaku.png" alt="Private Feedback" width="100%" /><br />
+      <strong>Feedback privé 1-à-1 style Danmaku & Console développeur</strong>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/showcase/dopamine-zh.png" alt="Dopamine Theme" width="88%" /><br />
+  <sub><strong>Thème Dopamine Candy & multilingue</strong> · L'audit réseau (Chine) peut être désactivé en un clic pour les utilisateurs internationaux</sub>
+</p>
 
 ---
 

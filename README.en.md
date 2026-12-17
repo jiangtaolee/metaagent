@@ -37,7 +37,43 @@
   <a href="https://metaagent-app.pages.dev"><strong>🌐 Official Website</strong></a>
 </p>
 
+<br />
+
+<img src="assets/showcase/hero-banner-en.png" alt="Meta-Agent Hero Showcase" width="100%" />
+
 </div>
+
+---
+
+## Product Showcase
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/showcase/workbench-en.png" alt="Native English Workbench" width="100%" /><br />
+      <strong>Native Windows Workbench (English Default · 6-Language UI)</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/showcase/agent-hub.png" alt="9-Module Agent Hub" width="100%" /><br />
+      <strong>9-Module Agent Hub (Subagents · Computer Control · Git · Remote)</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/showcase/browser-pane.png" alt="Built-in Browser Side Pane" width="100%" /><br />
+      <strong>Antigravity-Style Built-in Browser Pane (AI Takeover · Capture)</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/showcase/feedback-danmaku.png" alt="Private 1-on-1 Danmaku Feedback" width="100%" /><br />
+      <strong>Private 1-on-1 Danmaku Feedback & Developer Reply Console</strong>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/showcase/dopamine-zh.png" alt="Dopamine Candy Theme & Multi-Language UI" width="88%" /><br />
+  <sub><strong>Dopamine Candy Theme & Live Multi-Language Switching</strong> · Optical Dark, Deep Sea, Dopamine Candy & Neon themes · Optional Mainland-China Network Audit can be disabled in 1 click</sub>
+</p>
 
 ---
 

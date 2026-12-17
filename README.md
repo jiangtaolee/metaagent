@@ -37,7 +37,43 @@
   <a href="https://metaagent-app.pages.dev"><strong>🌐 访问产品官网</strong></a>
 </p>
 
+<br />
+
+<img src="assets/showcase/hero-banner-zh.png" alt="Meta-Agent 产品首屏展示" width="100%" />
+
 </div>
+
+---
+
+## 界面实机演示
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/showcase/workbench-en.png" alt="默认英文工作台" width="100%" /><br />
+      <strong>原生桌面工作台（默认英文 · 支持 6 国语言实时切换）</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/showcase/agent-hub.png" alt="Agent 能力中心" width="100%" /><br />
+      <strong>9 模块 Agent 能力中心（派子任务 / 电脑操控 / Git / 远程控制）</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/showcase/browser-pane.png" alt="内置浏览器侧栏" width="100%" /><br />
+      <strong>Antigravity 同款内置浏览器侧栏（AI 接管 · 截屏入对话）</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/showcase/feedback-danmaku.png" alt="私有 1 对 1 弹幕反馈" width="100%" /><br />
+      <strong>私有 1 对 1 弹幕反馈与开发者回复台（严格隔离）</strong>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/showcase/dopamine-zh.png" alt="多巴胺糖果浅色主题（简体中文）" width="88%" /><br />
+  <sub><strong>多巴胺糖果主题（简体中文界面）</strong> · 内置星穹暗黑 / 深海青 / 多巴胺糖果 / 多巴胺霓虹等多套主题；中国大陆代理「网络体检」支持海外用户一键关闭</sub>
+</p>
 
 ---
 
