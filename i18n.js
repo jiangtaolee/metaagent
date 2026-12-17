@@ -551,6 +551,8 @@
     "复用官方 CLI 原生认证": "Reuses your CLI logins",
     "增量备份一键撤回": "Backups with one-click undo",
     "支持 MCP HTTP / STDIO": "MCP over HTTP / STDIO",
+    "问题反馈": "Contact & Feedback:",
+    "联系邮箱：MetaAgent@163.com": "Email: MetaAgent@163.com",
     "Meta-Agent 本地多智能体调度台": "Meta-Agent, local multi-agent workbench",
     "星穹 / 黑客 / 多巴胺三套主题": "Optical / Hacker / Dopamine themes",
     "模型标识源自 LobeHub Icons (MIT)": "Model icons by LobeHub Icons (MIT)",
