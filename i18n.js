@@ -558,9 +558,9 @@
       "© 2026 jiangtaolee. All rights reserved. The content and code of this website and Meta-Agent may not be copied, modified or redistributed without written permission.",
     "第三方产品名称、标识与商标归各自所有者所有，仅用于说明兼容的模型与工具，不代表存在合作、赞助或背书关系。":
       "Third-party product names, logos and trademarks belong to their respective owners. They are shown only to identify compatible models and tools, and imply no partnership, sponsorship or endorsement.",
-    "一键下载安装：Windows 原生桌面版（v0.7.0 · 旗舰大版本）": "Download for Windows (v0.7.0, major release)",
-    "全面对标 Claude Code & Antigravity：新增 9 模块「Agent 能力中心」（并行派子任务、多智能体 Swarm 协作室、Chrome CDP 浏览器代理、实时桌面画布操控、/rewind 检查点回滚与可视化 Git 审查、手机扫码远程控制、DSH 分布式 SSH & 联网搜索、定时调度、权限规则矩阵与预算告警）、多模态截图粘贴 + @文件 提及 + 语音交互，以及「多巴胺糖果 / 多巴胺霓虹」主题与泡泡特效，默认仅监听 http://127.0.0.1:8765。":
-      "Built to stand alongside Claude Code and Antigravity. New: a 9-module Agent Hub (parallel subtasks, a multi-agent Swarm room, a Chrome CDP browser agent, live desktop control, /rewind checkpoints with visual Git review, phone remote control by QR code, DSH distributed SSH and web search, scheduling, and permission rules with budget alerts), screenshot paste, @file mentions, voice, and Dopamine Candy and Neon themes with bubble effects. Listens only on http://127.0.0.1:8765 by default.",
+    "一键下载安装：Windows 原生桌面版（v0.7.2 · 内置浏览器公测版）": "Download for Windows (v0.7.2 · Built-in Browser Beta)",
+    "全面对标 Claude Code & Antigravity：新增 Antigravity 同款「内置浏览器」实时交互侧栏（支持点击/打字/滚轮、AI 接管、动态视口自适应与一键截屏入对话），集成 9 模块「Agent 能力中心」、前后台双模 Windows 电脑操控、全对话界面 Context 精准统计、顶部路径面包屑一键回退、全 CLI/API 模型操控桥接及「多巴胺糖果 / 霓虹」双主题，默认仅监听 http://127.0.0.1:8765。":
+      "Built to stand alongside Claude Code and Antigravity. New in v0.7.2: an Antigravity-style Built-in Browser interactive side pane (click/type/scroll, AI takeover, dynamic viewport scaling, one-click capture-to-chat), plus the 9-module Agent Hub, dual-mode foreground/background Windows computer control, full-conversation Context inspector, clickable breadcrumb navigation, CLI/API control bridge, and Dopamine Candy & Neon themes. Listens only on http://127.0.0.1:8765 by default.",
     "下载安装向导 Setup.exe（推荐）": "Get Setup.exe (recommended)",
     "下载免安装版 MetaAgent.exe": "Get portable MetaAgent.exe",
     "查看云端 Release 说明": "Release notes",
