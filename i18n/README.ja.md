@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="assets/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
+<img src="../media/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
 
 # Meta-Agent
 
@@ -9,7 +9,7 @@
 **Windows 向けオープン・ローカル マルチエージェント統合ワークベンチ**
 
 <p>
-  <a href="README.md">简体中文</a> ·
+  <a href="../README.md">简体中文</a> ·
   <a href="README.en.md">English</a> ·
   <strong>日本語</strong> ·
   <a href="README.ko.md">한국어</a> ·
@@ -39,7 +39,7 @@
 
 <br />
 
-<img src="assets/showcase/hero-banner-en.png" alt="Meta-Agent Showcase" width="100%" />
+<img src="../media/showcase/hero-banner-en.png" alt="Meta-Agent Showcase" width="100%" />
 
 </div>
 
@@ -50,28 +50,28 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/workbench-en.png" alt="Workbench" width="100%" /><br />
+      <img src="../media/showcase/workbench-en.png" alt="Workbench" width="100%" /><br />
       <strong>ネイティブワークベンチ（標準英語・6言語リアルタイム切替）</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/agent-hub.png" alt="Agent Hub" width="100%" /><br />
+      <img src="../media/showcase/agent-hub.png" alt="Agent Hub" width="100%" /><br />
       <strong>9モジュール Agent 機能センター（並列実行・PC操作・Git）</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/browser-pane.png" alt="Built-in Browser" width="100%" /><br />
+      <img src="../media/showcase/browser-pane.png" alt="Built-in Browser" width="100%" /><br />
       <strong>内蔵ブラウザサイドペイン（AI 操作・ワンクリックキャプチャ）</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/feedback-danmaku.png" alt="Private Feedback" width="100%" /><br />
+      <img src="../media/showcase/feedback-danmaku.png" alt="Private Feedback" width="100%" /><br />
       <strong>1対1 プライベート弾幕フィードバック ＆ 開発者返信コンソール</strong>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/dopamine-zh.png" alt="Dopamine Theme" width="88%" /><br />
+  <img src="../media/showcase/dopamine-zh.png" alt="Dopamine Theme" width="88%" /><br />
   <sub><strong>ドーパミンキャンディテーマ ＆ 多言語 UI</strong> · 中国本土向けネットワーク診断は海外ユーザーならワンクリックでオフ可能</sub>
 </p>
 

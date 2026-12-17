@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="assets/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
+<img src="../media/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
 
 # Meta-Agent
 
@@ -9,7 +9,7 @@
 **Windows용 오픈 로컬 멀티 에이전트 오케스트레이터 & 데스크톱 워크벤치**
 
 <p>
-  <a href="README.md">简体中文</a> ·
+  <a href="../README.md">简体中文</a> ·
   <a href="README.en.md">English</a> ·
   <a href="README.ja.md">日本語</a> ·
   <strong>한국어</strong> ·
@@ -39,7 +39,7 @@
 
 <br />
 
-<img src="assets/showcase/hero-banner-en.png" alt="Meta-Agent Showcase" width="100%" />
+<img src="../media/showcase/hero-banner-en.png" alt="Meta-Agent Showcase" width="100%" />
 
 </div>
 
@@ -50,28 +50,28 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/workbench-en.png" alt="Workbench" width="100%" /><br />
+      <img src="../media/showcase/workbench-en.png" alt="Workbench" width="100%" /><br />
       <strong>네이티브 데스크톱 워크벤치 (기본 영어 · 6개 언어 실시간 전환)</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/agent-hub.png" alt="Agent Hub" width="100%" /><br />
+      <img src="../media/showcase/agent-hub.png" alt="Agent Hub" width="100%" /><br />
       <strong>9모듈 Agent 능력 센터 (서브에이전트 · PC 제어 · Git · 원격)</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/browser-pane.png" alt="Built-in Browser" width="100%" /><br />
+      <img src="../media/showcase/browser-pane.png" alt="Built-in Browser" width="100%" /><br />
       <strong>내장 브라우저 사이드 패널 (AI 제어 · 원클릭 캡처 전송)</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/feedback-danmaku.png" alt="Private Feedback" width="100%" /><br />
+      <img src="../media/showcase/feedback-danmaku.png" alt="Private Feedback" width="100%" /><br />
       <strong>1:1 프라이빗 탄막 피드백 & 개발자 답변 콘솔</strong>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/dopamine-zh.png" alt="Dopamine Theme" width="88%" /><br />
+  <img src="../media/showcase/dopamine-zh.png" alt="Dopamine Theme" width="88%" /><br />
   <sub><strong>도파민 캔디 테마 & 다국어 UI</strong> · 중국 본토용 네트워크 진단은 해외 사용자가 원클릭으로 끌 수 있습니다</sub>
 </p>
 

@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="assets/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
+<img src="media/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
 
 # Meta-Agent
 
@@ -10,11 +10,11 @@
 
 <p>
   <strong>简体中文</strong> ·
-  <a href="README.en.md">English</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.es.md">Español</a>
+  <a href="i18n/README.en.md">English</a> ·
+  <a href="i18n/README.ja.md">日本語</a> ·
+  <a href="i18n/README.ko.md">한국어</a> ·
+  <a href="i18n/README.fr.md">Français</a> ·
+  <a href="i18n/README.es.md">Español</a>
 </p>
 
 <p>
@@ -39,7 +39,7 @@
 
 <br />
 
-<img src="assets/showcase/hero-banner-zh.png" alt="Meta-Agent 产品首屏展示" width="100%" />
+<img src="media/showcase/hero-banner-zh.png" alt="Meta-Agent 产品首屏展示" width="100%" />
 
 </div>
 
@@ -50,28 +50,28 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/workbench-en.png" alt="默认英文工作台" width="100%" /><br />
+      <img src="media/showcase/workbench-en.png" alt="默认英文工作台" width="100%" /><br />
       <strong>原生桌面工作台（默认英文 · 支持 6 国语言实时切换）</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/agent-hub.png" alt="Agent 能力中心" width="100%" /><br />
+      <img src="media/showcase/agent-hub.png" alt="Agent 能力中心" width="100%" /><br />
       <strong>9 模块 Agent 能力中心（派子任务 / 电脑操控 / Git / 远程控制）</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/browser-pane.png" alt="内置浏览器侧栏" width="100%" /><br />
+      <img src="media/showcase/browser-pane.png" alt="内置浏览器侧栏" width="100%" /><br />
       <strong>Antigravity 同款内置浏览器侧栏（AI 接管 · 截屏入对话）</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/feedback-danmaku.png" alt="私有 1 对 1 弹幕反馈" width="100%" /><br />
+      <img src="media/showcase/feedback-danmaku.png" alt="私有 1 对 1 弹幕反馈" width="100%" /><br />
       <strong>私有 1 对 1 弹幕反馈与开发者回复台（严格隔离）</strong>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/dopamine-zh.png" alt="多巴胺糖果浅色主题（简体中文）" width="88%" /><br />
+  <img src="media/showcase/dopamine-zh.png" alt="多巴胺糖果浅色主题（简体中文）" width="88%" /><br />
   <sub><strong>多巴胺糖果主题（简体中文界面）</strong> · 内置星穹暗黑 / 深海青 / 多巴胺糖果 / 多巴胺霓虹等多套主题；中国大陆代理「网络体检」支持海外用户一键关闭</sub>
 </p>
 
@@ -104,6 +104,21 @@
 | :--- | :--- | :--- |
 | **可选路径安装向导（推荐）** | [Setup.exe](https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe) | 星空图形向导，自选空目录写入新版 `MetaAgent.exe` 与说明并创建空 `data/`，绝不覆盖已有文件或数据 |
 | **绿色免安装单文件** | [MetaAgent.exe](https://github.com/jiangtaolee/metaagent/releases/latest/download/MetaAgent.exe) | 双击即用，置于任意目录时数据自动隔离存于 `%LOCALAPPDATA%\MetaAgent` |
+
+---
+
+## 仓库模块结构
+
+```text
+metaagent/
+├── docs/              # 官网静态站点模块（GitHub Pages 发布源 /docs）
+├── i18n/              # 5 国多语言文档模块（EN / JA / KO / FR / ES）
+├── media/             # 品牌标识与高清实机宣传演示图
+├── .github/           # Issue 反馈模板与社区协作配置
+├── CHANGELOG.md       # 版本更新日志（v0.6.0 → v0.7.4）
+├── SECURITY.md        # 本地安全架构、校验与漏洞上报规范
+└── README.md          # 中文主入口文档
+```
 
 ---
 

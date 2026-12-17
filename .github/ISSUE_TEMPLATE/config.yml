@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Website & Download / 产品官网与下载
+    url: https://metaagent-app.pages.dev
+    about: Visit the interactive product showcase and download the latest Windows release.
+  - name: Email Support / 公开邮箱反馈 (MetaAgent@163.com)
+    url: mailto:MetaAgent@163.com?subject=Meta-Agent%20Feedback
+    about: Contact the developer directly without registration.

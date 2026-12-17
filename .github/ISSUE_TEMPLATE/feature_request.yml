@@ -1,0 +1,23 @@
+name: Feature Request / 功能建议
+description: Suggest a new capability, model integration, or workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your idea for Meta-Agent! If you prefer a private 1-on-1 channel with the developer, open the **Feedback** tab in Meta-Agent or email **MetaAgent@163.com**.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description / 功能描述与使用场景
+      placeholder: What problem would this solve, and how would you like it to work?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Additional Context / 补充说明或参考产品（可选）
+      placeholder: Screenshots, links, or workflow examples.
+    validations:
+      required: false

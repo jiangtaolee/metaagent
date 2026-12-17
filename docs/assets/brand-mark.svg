@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Meta Agent</title>
+  <defs>
+    <mask id="meta-agent-mark-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <path d="M 8.4 54.0 C 5.0 56.2, 2.2 54.0, 5.2 49.8 C 12.2 39.8, 11.8 10.0, 21.8 10.0 C 28.4 10.0, 30.5 25.0, 32.0 29.6 C 33.5 25.0, 35.6 10.0, 42.2 10.0 C 52.2 10.0, 51.8 39.8, 58.8 49.8 C 61.8 54.0, 59.0 56.2, 55.6 54.0 C 47.4 48.2, 47.2 26.6, 41.9 26.6 C 37.8 26.6, 36.2 44.4, 32.0 44.4 C 27.8 44.4, 26.2 26.6, 22.1 26.6 C 16.8 26.6, 16.6 48.2, 8.4 54.0 Z" fill="#fff"/>
+    </mask>
+    <filter id="meta-agent-blur" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8.2"/>
+    </filter>
+    <filter id="meta-agent-blur-soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10.5"/>
+    </filter>
+  </defs>
+  <g mask="url(#meta-agent-mark-mask)">
+    <rect x="0" y="0" width="64" height="64" fill="#2E6BFF"/>
+    <ellipse cx="9" cy="50" rx="20" ry="18" fill="#10C98F" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="16" cy="24" rx="18" ry="18" fill="#2F80FF" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="26" cy="12" rx="18" ry="16" fill="#7A5CFF" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="32" cy="40" rx="16" ry="15" fill="#4E6BFF" filter="url(#meta-agent-blur-soft)"/>
+    <ellipse cx="44" cy="11" rx="18" ry="15" fill="#F25C4D" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="38" cy="18" rx="14" ry="12" fill="#D946EF" opacity="0.55" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="50" cy="17" rx="13" ry="12" fill="#FFB830" opacity="0.88" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="56" cy="50" rx="20" ry="18" fill="#2698FF" filter="url(#meta-agent-blur)"/>
+    <ellipse cx="50" cy="36" rx="14" ry="14" fill="#3B82F6" opacity="0.7" filter="url(#meta-agent-blur)"/>
+  </g>
+</svg>

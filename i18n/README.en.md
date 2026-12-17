@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="assets/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
+<img src="../media/brand-mark.svg" alt="Meta-Agent Logo" width="84" height="84" />
 
 # Meta-Agent
 
@@ -9,7 +9,7 @@
 **An Open Local Multi-Agent Orchestrator & Native Windows Desktop Workbench**
 
 <p>
-  <a href="README.md">简体中文</a> ·
+  <a href="../README.md">简体中文</a> ·
   <strong>English</strong> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
@@ -39,7 +39,7 @@
 
 <br />
 
-<img src="assets/showcase/hero-banner-en.png" alt="Meta-Agent Hero Showcase" width="100%" />
+<img src="../media/showcase/hero-banner-en.png" alt="Meta-Agent Hero Showcase" width="100%" />
 
 </div>
 
@@ -50,28 +50,28 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/workbench-en.png" alt="Native English Workbench" width="100%" /><br />
+      <img src="../media/showcase/workbench-en.png" alt="Native English Workbench" width="100%" /><br />
       <strong>Native Windows Workbench (English Default · 6-Language UI)</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/agent-hub.png" alt="9-Module Agent Hub" width="100%" /><br />
+      <img src="../media/showcase/agent-hub.png" alt="9-Module Agent Hub" width="100%" /><br />
       <strong>9-Module Agent Hub (Subagents · Computer Control · Git · Remote)</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/showcase/browser-pane.png" alt="Built-in Browser Side Pane" width="100%" /><br />
+      <img src="../media/showcase/browser-pane.png" alt="Built-in Browser Side Pane" width="100%" /><br />
       <strong>Antigravity-Style Built-in Browser Pane (AI Takeover · Capture)</strong>
     </td>
     <td width="50%" align="center">
-      <img src="assets/showcase/feedback-danmaku.png" alt="Private 1-on-1 Danmaku Feedback" width="100%" /><br />
+      <img src="../media/showcase/feedback-danmaku.png" alt="Private 1-on-1 Danmaku Feedback" width="100%" /><br />
       <strong>Private 1-on-1 Danmaku Feedback & Developer Reply Console</strong>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/dopamine-zh.png" alt="Dopamine Candy Theme & Multi-Language UI" width="88%" /><br />
+  <img src="../media/showcase/dopamine-zh.png" alt="Dopamine Candy Theme & Multi-Language UI" width="88%" /><br />
   <sub><strong>Dopamine Candy Theme & Live Multi-Language Switching</strong> · Optical Dark, Deep Sea, Dopamine Candy & Neon themes · Optional Mainland-China Network Audit can be disabled in 1 click</sub>
 </p>
 
@@ -104,6 +104,21 @@ Give Meta-Agent a goal, and **Codex, Claude Code, Antigravity, DeepSeek** — pl
 | :--- | :--- | :--- |
 | **Installer Wizard (Recommended)** | [Setup.exe](https://github.com/jiangtaolee/metaagent/releases/latest/download/Setup.exe) | Choose any empty directory; installs `MetaAgent.exe`, `README.md`, and an empty `data/` folder without overwriting existing files |
 | **Portable Single-File EXE** | [MetaAgent.exe](https://github.com/jiangtaolee/metaagent/releases/latest/download/MetaAgent.exe) | Run directly from anywhere; automatically stores app data in `%LOCALAPPDATA%\MetaAgent` |
+
+---
+
+## Repository Modules
+
+```text
+metaagent/
+├── docs/              # Static product website module (GitHub Pages source /docs)
+├── i18n/              # Multilingual documentation module (EN / JA / KO / FR / ES)
+├── media/             # Brand mark & Retina showcase screenshots
+├── .github/           # Structured Bug / Feature issue templates
+├── CHANGELOG.md       # Release history (v0.6.0 → v0.7.4)
+├── SECURITY.md        # Local-first security architecture & disclosure policy
+└── README.md          # Default Chinese homepage
+```
 
 ---
 
